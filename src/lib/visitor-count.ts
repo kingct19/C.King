@@ -26,9 +26,12 @@ async function readFailureDetail(response: Response): Promise<string> {
     const payload: unknown = await response.json();
     if (typeof payload !== "object" || payload === null) return contentType;
     const record = payload as Record<string, unknown>;
-    const code = readShortText(record.code);
-    const message = readShortText(record.message) || readShortText(record.error);
-    return [code, message, retryAfter ? `retry ${retryAfter}` : ""].filter(Boolean).join(" ");
+    const fields = Object.entries(record).slice(0, 8).map(([key, value]) => {
+      if (typeof value === "number" || typeof value === "boolean") return `${key}=${String(value)}`;
+      const text = readShortText(value);
+      return text ? `${key}=${text}` : `${key}:${typeof value}`;
+    });
+    return [...fields, retryAfter ? `retry ${retryAfter}` : ""].filter(Boolean).join(" ");
   } catch {
     return contentType;
   }
