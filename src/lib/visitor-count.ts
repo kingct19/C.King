@@ -9,6 +9,26 @@ import { unstable_cache } from "next/cache";
 const TALVESS_STATS_KEY = process.env.TALVESS_STATS_KEY;
 const TALVESS_ORIGIN = process.env.TALVESS_ORIGIN ?? "https://talvess.app";
 
+async function readFailureDetail(response: Response): Promise<string> {
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("json")) return contentType;
+  try {
+    const payload: unknown = await response.json();
+    if (
+      typeof payload === "object" &&
+      payload !== null &&
+      "code" in payload &&
+      typeof payload.code === "string" &&
+      /^[A-Z0-9_]{1,64}$/.test(payload.code)
+    ) {
+      return payload.code;
+    }
+  } catch {
+    return contentType;
+  }
+  return contentType;
+}
+
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -44,12 +64,14 @@ async function readLifetimeVisitors(): Promise<number> {
         headers: {
           Authorization: `Bearer ${TALVESS_STATS_KEY}`,
           Accept: "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; chandlerking.dev/1.0)",
         },
         signal: AbortSignal.timeout(8000),
       });
 
       if (response.status === 429 || response.status >= 500) {
-        failure = `Visitor count request failed: ${response.status}`;
+        const detail = await readFailureDetail(response);
+        failure = `Visitor count request failed: ${response.status}${detail ? ` ${detail}` : ""}`;
         if (attempt < 3) {
           const retryAfter = Number(response.headers.get("retry-after"));
           const delay = Number.isFinite(retryAfter)

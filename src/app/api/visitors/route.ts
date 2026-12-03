@@ -7,7 +7,10 @@ export async function GET() {
     { count },
     {
       headers: {
-        "cache-control": "public, s-maxage=900, stale-while-revalidate=900",
+        "cache-control":
+          count === null
+            ? "no-store"
+            : "public, s-maxage=900, stale-while-revalidate=900",
       },
     },
   );
