@@ -9,6 +9,17 @@ import { unstable_cache } from "next/cache";
 const TALVESS_STATS_KEY = process.env.TALVESS_STATS_KEY;
 const TALVESS_ORIGIN = process.env.TALVESS_ORIGIN ?? "https://talvess.app";
 
+function describeRecord(record: Record<string, unknown>): string {
+  return Object.entries(record)
+    .slice(0, 8)
+    .map(([key, value]) => {
+      if (typeof value === "number" || typeof value === "boolean") return `${key}=${String(value)}`;
+      const text = readShortText(value);
+      return text ? `${key}=${text}` : `${key}:${typeof value}`;
+    })
+    .join(" ");
+}
+
 function readShortText(value: unknown): string {
   if (typeof value !== "string") return "";
   const text = value.replace(/\s+/g, " ").trim();
@@ -26,12 +37,12 @@ async function readFailureDetail(response: Response): Promise<string> {
     const payload: unknown = await response.json();
     if (typeof payload !== "object" || payload === null) return contentType;
     const record = payload as Record<string, unknown>;
-    const fields = Object.entries(record).slice(0, 8).map(([key, value]) => {
-      if (typeof value === "number" || typeof value === "boolean") return `${key}=${String(value)}`;
-      const text = readShortText(value);
-      return text ? `${key}=${text}` : `${key}:${typeof value}`;
-    });
-    return [...fields, retryAfter ? `retry ${retryAfter}` : ""].filter(Boolean).join(" ");
+    const nested =
+      typeof record.error === "object" && record.error !== null
+        ? describeRecord(record.error as Record<string, unknown>)
+        : "";
+    const fields = describeRecord(record);
+    return [nested, fields, retryAfter ? `retry ${retryAfter}` : ""].filter(Boolean).join(" ");
   } catch {
     return contentType;
   }
