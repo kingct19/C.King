@@ -1,43 +1,57 @@
-const VERCEL_TOKEN = process.env.VERCEL_TOKEN;
-const VERCEL_PROJECT_ID = process.env.VERCEL_PROJECT_ID;
-const VERCEL_TEAM_ID = process.env.VERCEL_TEAM_ID;
+import "server-only";
 
-export async function getVisitorCount(): Promise<number> {
-  if (!VERCEL_TOKEN || !VERCEL_PROJECT_ID) {
-    // Provide a clean baseline visitor count when Vercel Analytics API token isn't configured locally
-    return 1428;
-  }
+/* Lifetime visitors from Talvess. The key is website-scoped and server-only.
+   Talvess caches matching reports for 900 seconds, so this uses the same window. */
 
-  const params = new URLSearchParams({ projectId: VERCEL_PROJECT_ID });
-  if (VERCEL_TEAM_ID) {
-    params.set("teamId", VERCEL_TEAM_ID);
-  }
+const TALVESS_STATS_KEY = process.env.TALVESS_STATS_KEY;
+const TALVESS_ORIGIN = process.env.TALVESS_ORIGIN ?? "https://talvess.app";
+
+export async function getVisitorCount(): Promise<number | null> {
+  if (!TALVESS_STATS_KEY) return null;
 
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
+    const origin = TALVESS_ORIGIN.replace(/\/+$/, "");
 
     const response = await fetch(
-      `https://api.vercel.com/v1/query/web-analytics/visits/count?${params}`,
+      `${origin}/api/v1/stats/visitors?period=lifetime`,
       {
-        next: { revalidate: 60 },
+        next: { revalidate: 900 },
         headers: {
-          Authorization: `Bearer ${VERCEL_TOKEN}`,
+          Authorization: `Bearer ${TALVESS_STATS_KEY}`,
           Accept: "application/json",
         },
         signal: controller.signal,
       },
     ).finally(() => clearTimeout(timeout));
 
-    if (!response.ok) return 1428;
+    if (!response.ok) {
+      console.error("Visitor count request failed:", response.status);
+      return null;
+    }
 
-    const data = (await response.json()) as {
-      data?: { visitors?: number; pageviews?: number };
-    };
+    const payload: unknown = await response.json();
+    const data =
+      typeof payload === "object" && payload !== null && "data" in payload
+        ? payload.data
+        : null;
+    const count =
+      typeof data === "object" && data !== null && "count" in data
+        ? data.count
+        : null;
 
-    const visitors = data.data?.visitors;
-    return typeof visitors === "number" && visitors > 0 ? visitors : 1428;
-  } catch {
-    return 1428;
+    if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
+      console.error("Visitor count is invalid");
+      return null;
+    }
+
+    return count;
+  } catch (error) {
+    console.error(
+      "Visitor count request failed:",
+      error instanceof Error ? error.name : "Unknown error",
+    );
+    return null;
   }
 }
