@@ -9,24 +9,29 @@ import { unstable_cache } from "next/cache";
 const TALVESS_STATS_KEY = process.env.TALVESS_STATS_KEY;
 const TALVESS_ORIGIN = process.env.TALVESS_ORIGIN ?? "https://talvess.app";
 
+function readShortText(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const text = value.replace(/\s+/g, " ").trim();
+  if (!text || text.length > 120) return "";
+  return text;
+}
+
 async function readFailureDetail(response: Response): Promise<string> {
+  const retryAfter = response.headers.get("retry-after");
   const contentType = response.headers.get("content-type") ?? "";
-  if (!contentType.includes("json")) return contentType;
+  if (!contentType.includes("json")) {
+    return [contentType, retryAfter ? `retry ${retryAfter}` : ""].filter(Boolean).join(" ");
+  }
   try {
     const payload: unknown = await response.json();
-    if (
-      typeof payload === "object" &&
-      payload !== null &&
-      "code" in payload &&
-      typeof payload.code === "string" &&
-      /^[A-Z0-9_]{1,64}$/.test(payload.code)
-    ) {
-      return payload.code;
-    }
+    if (typeof payload !== "object" || payload === null) return contentType;
+    const record = payload as Record<string, unknown>;
+    const code = readShortText(record.code);
+    const message = readShortText(record.message) || readShortText(record.error);
+    return [code, message, retryAfter ? `retry ${retryAfter}` : ""].filter(Boolean).join(" ");
   } catch {
     return contentType;
   }
-  return contentType;
 }
 
 function wait(ms: number) {
