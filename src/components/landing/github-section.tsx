@@ -16,7 +16,7 @@ export async function GitHubSection() {
   }
 
   return (
-    <div className="border-t border-dashed p-2">
+    <div className="p-2">
       <motion.div
         className="no-js-visible"
         {...revealOnMount({ y: 0 })}

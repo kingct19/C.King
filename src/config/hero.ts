@@ -1,9 +1,9 @@
+import { PeaceHand } from "@/components/landing/peace-hand";
 import type { HeroConfig } from "@/config/types";
-import { MdWavingHand } from "react-icons/md";
 
 export const heroConfig: HeroConfig = {
-  greeting: "Hello, I'm Chandler King",
-  waveEmoji: MdWavingHand,
+  greeting: "Chandler King",
+  waveEmoji: PeaceHand,
   headlineBefore: "I build",
   highlightedPhrases: ["AI & SaaS products", "production"],
   headlineAfter: "and lead Sozo Tech.",

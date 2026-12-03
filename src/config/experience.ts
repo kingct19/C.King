@@ -29,14 +29,31 @@ export const experienceConfig: ExperienceItem[] = [
     companyUrl: "https://www.elevate-solar.com",
     period: "2025 — 2026",
     summary:
-      "Owned technology for a solar energy company while completing my M.S. in Computer Science.",
+      "Led technology at Elevate Solar while remaining the company's full-stack engineer.",
+    highlights: [
+      "Head of Technology from 2025 to 2026 and the engineer who shipped the work",
+      "Set technical direction for software, tooling, and infrastructure",
+      "Owned digital transformation across the public site and internal tools",
+    ],
+    skills: ["Technical Leadership", "Full-Stack Development", "Next.js", "TypeScript"],
+    order: 2,
+    enabled: true,
+  },
+  {
+    id: "elevate-solar-engineer",
+    role: "Full-Stack Engineer",
+    company: "Elevate Solar",
+    companyUrl: "https://www.elevate-solar.com",
+    period: "2024 — 2026",
+    summary:
+      "Elevate Solar's full-stack engineer from 2024 through 2026, including the year before the Head of Technology title.",
     highlights: [
       "Designed, built, and launched elevate-solar.com to support sales and lead generation",
       "Built an internal facial recognition application using computer vision",
-      "Managed the company's software tooling and infrastructure",
+      "Shipped and maintained the site, internal tools, integrations, and hosting",
     ],
     skills: ["Full-Stack Development", "Next.js", "TypeScript", "Computer Vision"],
-    order: 2,
+    order: 3,
     enabled: true,
   },
   {
@@ -52,7 +69,7 @@ export const experienceConfig: ExperienceItem[] = [
       "B.S. Computer Science — AI Concentration · Collegiate Student-Athlete (2019 — 2023)",
     ],
     skills: ["Artificial Intelligence", "Machine Learning", "Algorithms", "Leadership"],
-    order: 3,
+    order: 4,
     enabled: true,
   },
 ];

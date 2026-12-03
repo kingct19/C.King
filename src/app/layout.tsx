@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { siteConfig, SITE } from "@/config/site";
@@ -98,6 +99,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className={`${geistMono.variable} antialiased`}>
+        <Script
+          src="https://talvess.app/script.js"
+          data-website-id="9fa93aa6-33ef-4b4b-b48d-5e7cae49251c"
+          strategy="afterInteractive"
+        />
         <noscript>
           <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }`}</style>
         </noscript>

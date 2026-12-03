@@ -1,0 +1,33 @@
+{
+  "name": "stinger",
+  "type": "registry:component",
+  "title": "Stinger",
+  "description": "A full-canvas wipe with the C.KING wordmark.",
+  "author": "Chandler King <https://chandlerking.dev>",
+  "categories": [
+    "stream"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/stream/stinger.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\n\nimport { OverlayRoot } from \"@/components/stream/overlay-root\";\nimport { RotateCcw } from \"@/components/shared/site-icons\";\nimport { STREAM_COPY } from \"@/config/stream-copy\";\nimport type { StreamLayout } from \"@/config/stream-components\";\nimport { ease } from \"@/lib/motion\";\nimport { cn } from \"@/lib/utils\";\n\nconst DEFAULTS = STREAM_COPY.stinger;\n\nexport function Stinger({\n  layout,\n  preview = false,\n  eyebrow = DEFAULTS.eyebrow,\n  wordmark = DEFAULTS.wordmark,\n}: {\n  layout: StreamLayout;\n  preview?: boolean;\n  eyebrow?: string;\n  wordmark?: string;\n}) {\n  const mobile = layout === \"mobile\";\n  const reduceMotion = useReducedMotion();\n  const [cycle, setCycle] = useState(0);\n  const [visible, setVisible] = useState(true);\n\n  useEffect(() => {\n    setVisible(true);\n    const hide = window.setTimeout(() => setVisible(false), reduceMotion ? 900 : 1400);\n    return () => window.clearTimeout(hide);\n  }, [cycle, reduceMotion]);\n\n  return (\n    <OverlayRoot>\n      <AnimatePresence>\n        {visible ? (\n          <motion.div\n            key={cycle}\n            className=\"absolute inset-0 bg-background\"\n            initial={reduceMotion ? { opacity: 0 } : { x: \"-100%\" }}\n            animate={{ opacity: 1, x: 0 }}\n            exit={reduceMotion ? { opacity: 0 } : { x: \"100%\" }}\n            transition={{ duration: reduceMotion ? 0.2 : 0.5, ease: ease.inOut }}\n          >\n            <div className=\"absolute inset-[3.5cqw] border border-dashed border-foreground/25\" />\n            <div className=\"absolute inset-0 grid place-items-center text-center\">\n              <div>\n                <p\n                  className={cn(\n                    \"font-mono uppercase tracking-[0.28em] text-muted-foreground\",\n                    mobile ? \"mb-[2cqw] text-[2.8cqw]\" : \"mb-[1cqw] text-[1.4cqw]\",\n                  )}\n                >\n                  {eyebrow}\n                </p>\n                <p\n                  className={cn(\n                    \"font-serif font-medium tracking-tight text-foreground italic\",\n                    mobile ? \"text-[14cqw]\" : \"text-[8cqw]\",\n                  )}\n                >\n                  {wordmark}\n                </p>\n              </div>\n            </div>\n          </motion.div>\n        ) : null}\n      </AnimatePresence>\n\n      {preview ? (\n        <button\n          type=\"button\"\n          onClick={() => setCycle((value) => value + 1)}\n          className={cn(\n            \"pointer-events-auto absolute inline-flex items-center gap-[0.8cqw] rounded-md border border-dashed bg-background/90 font-mono uppercase tracking-[0.18em] text-foreground transition-colors hover:bg-muted\",\n            mobile\n              ? \"right-[8cqw] bottom-[8cqw] px-[3cqw] py-[1.6cqw] text-[2.4cqw]\"\n              : \"right-[4cqw] bottom-[4cqw] px-[1.4cqw] py-[0.7cqw] text-[1.2cqw]\",\n          )}\n        >\n          <RotateCcw className={mobile ? \"size-[3cqw]\" : \"size-[1.4cqw]\"} />\n          Replay\n        </button>\n      ) : null}\n    </OverlayRoot>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/stream/overlay-root.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function OverlayRoot({\n  children,\n  className,\n}: {\n  children: ReactNode;\n  className?: string;\n}) {\n  return (\n    <div\n      className={cn(\n        \"@container relative h-full w-full overflow-hidden pointer-events-none\",\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ]
+}

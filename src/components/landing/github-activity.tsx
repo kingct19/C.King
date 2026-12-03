@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Sticker } from "trazo-stickers";
+import type { StickerDef } from "trazo-stickers/svg";
+
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { githubSectionConfig as copy } from "@/config/github";
+import { activityStickers } from "@/config/trazo";
 import { activityColor, type ActivityCalendar } from "@/lib/github-activity";
 import { cn } from "@/lib/utils";
 
@@ -40,6 +44,35 @@ function formatDay(isoDate: string) {
   return `${date.getUTCDate()} ${SHORT_MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 }
 
+function hashDate(isoDate: string) {
+  let hash = 0;
+  for (let index = 0; index < isoDate.length; index += 1) {
+    hash = (hash * 33 + isoDate.charCodeAt(index)) >>> 0;
+  }
+  return hash;
+}
+
+/** Busy days get a crayon sticker, spaced so the year still reads as a heatmap. */
+function activityMarks(calendar: ActivityCalendar) {
+  const marks = new Map<number, { sticker: StickerDef; rotate: number }>();
+  let last = -999;
+  let count = 0;
+
+  calendar.days.forEach((day, index) => {
+    if (!day.inRange || day.count === null || day.count < 4) return;
+    if (index - last < 21) return;
+    const hash = hashDate(day.date);
+    marks.set(index, {
+      sticker: activityStickers[count % activityStickers.length],
+      rotate: (hash % 17) - 8,
+    });
+    count += 1;
+    last = index;
+  });
+
+  return marks;
+}
+
 function dayLabel(day: ActivityCalendar["days"][number]) {
   const count =
     day.count === null
@@ -54,6 +87,7 @@ export function GitHubActivity({ calendar }: { calendar: ActivityCalendar }) {
   const scroller = useRef<HTMLDivElement>(null);
   const buttons = useRef(new Map<number, HTMLButtonElement>());
   const hintId = useId();
+  const marks = activityMarks(calendar);
 
   useEffect(() => {
     if (scroller.current)
@@ -151,6 +185,7 @@ export function GitHubActivity({ calendar }: { calendar: ActivityCalendar }) {
                   const index = column * 7 + row;
                   const day = calendar.days[index];
                   const label = dayLabel(day);
+                  const mark = marks.get(index);
                   return (
                     <div
                       key={day.date}
@@ -187,23 +222,36 @@ export function GitHubActivity({ calendar }: { calendar: ActivityCalendar }) {
                               }}
                               onKeyDown={(event) => onDayKeyDown(event, index)}
                             >
-                              <span
-                                aria-hidden="true"
-                                className={cn(
-                                  "size-[9px] rounded-full group-hover:outline group-hover:outline-1 group-hover:outline-offset-1 group-hover:outline-muted-foreground",
-                                  day.count === null &&
-                                    "ring-1 ring-inset ring-border",
-                                )}
-                                style={
-                                  day.count === null
-                                    ? undefined
-                                    : {
-                                        backgroundColor: activityColor(
-                                          day.count,
-                                        ),
-                                      }
-                                }
-                              />
+                              {mark ? (
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none flex size-[13px] items-center justify-center"
+                                >
+                                  <Sticker
+                                    def={mark.sticker}
+                                    size={13}
+                                    rotate={mark.rotate}
+                                  />
+                                </span>
+                              ) : (
+                                <span
+                                  aria-hidden="true"
+                                  className={cn(
+                                    "size-[9px] rounded-full group-hover:outline group-hover:outline-1 group-hover:outline-offset-1 group-hover:outline-muted-foreground",
+                                    day.count === null &&
+                                      "ring-1 ring-inset ring-border",
+                                  )}
+                                  style={
+                                    day.count === null
+                                      ? undefined
+                                      : {
+                                          backgroundColor: activityColor(
+                                            day.count,
+                                          ),
+                                        }
+                                  }
+                                />
+                              )}
                             </button>
                           </TooltipTrigger>
                           <TooltipContent sideOffset={4}>

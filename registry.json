@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "chandlerking",
+  "homepage": "https://chandlerking.dev",
+  "items": [
+    {
+      "name": "pixel-dissolve",
+      "type": "registry:ui",
+      "title": "Pixel dissolve",
+      "description": "A dithered fade that lets scrolling content dissolve into the edge of the page. It follows the muted token in light and dark.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "effects",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/pixel-dissolve.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "## Installation\n\n```bash\nnpx shadcn@latest add https://chandlerking.dev/r/pixel-dissolve.json\n```\n\nPlace `PixelDissolve` on the bottom edge of a fixed band. It uses the `muted` token, so it follows light and dark without extra colors."
+    },
+    {
+      "name": "braille-loader",
+      "type": "registry:ui",
+      "title": "Braille loader",
+      "description": "A text loader that cycles braille patterns. Reduced motion keeps the first frame.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "feedback",
+        "loading"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/braille-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/braille-loader.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "## Installation\n\n```bash\nnpx shadcn@latest add https://chandlerking.dev/r/braille-loader.json\n```\n\n```tsx\nimport { BrailleLoader } from \"@/components/ui/braille-loader\"\n\n<BrailleLoader variant=\"orbit\" label=\"Loading\" />\n```"
+    }
+  ]
+}

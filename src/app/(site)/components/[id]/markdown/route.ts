@@ -1,23 +1,27 @@
-import { findStreamComponent } from "@/config/stream-components";
-import { streamDocs } from "@/config/stream-docs";
-import { formatStreamPageMarkdown } from "@/lib/stream-page-markdown";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+import { findComponent } from "@/config/components";
+import { formatComponentPageMarkdown } from "@/lib/markdown/component-page-markdown";
 
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const component = findStreamComponent(id);
+  const component = findComponent(id);
   if (!component) {
-    return new Response("Not found", { status: 404 });
+    return new Response("Component not found.", { status: 404 });
   }
 
-  const body = formatStreamPageMarkdown(component, streamDocs[component.id]);
-  return new Response(body, {
+  const docs = await readFile(
+    path.join(process.cwd(), component.docPath),
+    "utf8",
+  );
+  return new Response(formatComponentPageMarkdown(component, docs), {
     headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
-      "X-Robots-Tag": "noindex",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Content-Disposition": `inline; filename="${component.id}.md"`,
     },
   });
 }

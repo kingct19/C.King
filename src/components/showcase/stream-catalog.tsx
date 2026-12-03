@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { getComponentIcon } from "@/components/showcase/component-icons";
+import { TrazoIcon } from "@/components/showcase/trazo-component-icon";
 import type { StreamComponentDoc } from "@/config/stream-components";
 
 export function StreamCatalog({
@@ -11,16 +11,15 @@ export function StreamCatalog({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2">
       {components.map((component) => {
-        const Icon = getComponentIcon(component.icon);
         return (
           <Link
             key={component.id}
-            href={`/components/${component.id}`}
+            href={`/stream/${component.id}`}
             className="group group/component-card relative flex items-stretch border-b sm:border-b-0"
           >
             <div className="relative z-10 flex h-full w-full items-center gap-4 px-4 py-5 transition-colors hover:bg-muted/10">
               <div className="micro-transition relative flex size-[33.3px] shrink-0 items-center justify-center text-muted-foreground motion-safe:pointer-fine:group-hover/component-card:[transform:translateY(-2px)_rotate(6deg)]">
-                <Icon className="size-full" />
+                <TrazoIcon name={component.icon} size={33} className="size-full" />
                 {component.new ? (
                   <span
                     className="absolute -right-1 top-0 -rotate-6 rounded-full bg-primary px-1.5 py-0.5 font-mono text-[9px] leading-3 font-medium text-primary-foreground"

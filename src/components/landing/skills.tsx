@@ -1,3 +1,4 @@
+import { StackSticker } from "@/components/landing/stack-sticker";
 import { skillsConfig, skillsSectionConfig } from "@/config/skills";
 import type { SkillIcon, SkillItem } from "@/config/types";
 import { cn } from "@/lib/utils";
@@ -62,8 +63,9 @@ export function Skills() {
 
   return (
     <section className="border-t border-dashed pt-6">
-      <h2 className="no-js-visible section-heading">
-        {skillsSectionConfig.title}
+      <h2 className="no-js-visible section-heading flex items-center justify-between gap-3">
+        <span>{skillsSectionConfig.title}</span>
+        <StackSticker />
       </h2>
       {categories.map((category, groupIndex) => {
         const categorySkills = skills.filter(

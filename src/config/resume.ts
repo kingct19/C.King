@@ -41,17 +41,38 @@ export const RESUME_EXPERIENCE = [
     period: { start: "01.2025", end: "01.2026" },
     type: "Full-time",
     bullets: [
-      "Full-time technical delivery for a solar business: worked with operators to understand goals, pain points, and business systems, then built working software instead of slideware.",
-      "Designed, built, and launched elevate-solar.com as an internal-tools-adjacent, conversion-focused site — presentations of the offer, analytics-ready structure, and automation for lead capture.",
-      "Built an internal facial-recognition application with computer vision; documented the solution design, process maps, and implementation notes for non-technical staff.",
-      "Owned Linux / Docker-friendly tooling, CI/CD-style release processes, and troubleshooting across the site, internal tools, integrations, and hosting; applied security basics for credentials and production-readiness.",
+      "Head of Technology and the company's full-stack engineer at the same time: set technical direction and still owned implementation.",
+      "Led digital transformation for sales and operations — public lead-gen platform, internal tools, and production delivery — while completing an M.S. in Computer Science.",
+      "Owned Linux / Docker-friendly tooling, CI/CD-style release processes, and troubleshooting standards across the site, internal tools, integrations, and hosting.",
     ],
     skills: [
+      "Technical leadership",
       "Internal tools",
       "Automation",
       "Troubleshooting",
-      "Technical documentation",
       "Next.js",
+    ],
+  },
+  {
+    id: "solar-engineer",
+    title: "Full-Stack Engineer",
+    company: "Elevate Solar",
+    href: "https://www.elevate-solar.com",
+    location: "United States",
+    period: { start: "01.2024", end: "01.2026" },
+    type: "Full-time",
+    bullets: [
+      "Full-stack engineer from 2024 through 2026, including the year before the Head of Technology title — the person who designed and shipped the software.",
+      "Designed, built, and launched elevate-solar.com as a conversion-focused site with analytics-ready structure and automation for lead capture.",
+      "Built an internal facial-recognition application with computer vision; documented the solution design, process maps, and implementation notes for non-technical staff.",
+      "Implemented and troubleshot the site, internal tools, integrations, and hosting; applied security basics for credentials and production-readiness.",
+    ],
+    skills: [
+      "Full-stack development",
+      "Next.js",
+      "TypeScript",
+      "Computer Vision",
+      "Technical documentation",
     ],
   },
 ] as const;
@@ -127,7 +148,7 @@ export const RESUME_PROJECTS = [
     summary:
       "Lead-generation site and internal-tools work for Elevate Solar — analytics, automation, and computer-vision internal tooling.",
     bullets: [
-      "Owned digital transformation as Head of Technology: public lead-gen platform, internal tools, and a computer-vision facial recognition app.",
+      "Owned digital transformation as Head of Technology and built the product as the full-stack engineer: public lead-gen platform, internal tools, and a computer-vision facial recognition app.",
     ],
     tags: ["Next.js", "TypeScript", "Computer Vision", "Internal tools"],
   },

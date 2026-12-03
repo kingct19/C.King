@@ -1,0 +1,37 @@
+{
+  "name": "twitch-panels",
+  "type": "registry:component",
+  "title": "Twitch panels",
+  "description": "Six channel panels in the footer style.",
+  "author": "Chandler King <https://chandlerking.dev>",
+  "categories": [
+    "stream"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/stream/twitch-panels.tsx",
+      "type": "registry:component",
+      "content": "import { OverlayRoot } from \"@/components/stream/overlay-root\";\nimport { PANEL_MARK_SVG, type PanelMarkId } from \"@/config/stream-panel-marks\";\nimport { TWITCH_PANELS, type TwitchPanel } from \"@/config/stream-panels\";\nimport { footerConfig, siteConfig } from \"@/config/site\";\nimport type { StreamLayout } from \"@/config/stream-components\";\nimport styles from \"./twitch-panels.module.css\";\n\nfunction hasLines(panel: TwitchPanel): panel is TwitchPanel & { lines: readonly string[] } {\n  return \"lines\" in panel;\n}\n\nconst COFFEE = \"/images/profile-stickers/coffee.webp\";\n\nfunction Mark({ id }: { id: TwitchPanel[\"id\"] }) {\n  switch (id) {\n    case \"about\":\n      return (\n        // eslint-disable-next-line @next/next/no-img-element\n        <img\n          src={siteConfig.personal.avatar.src}\n          alt=\"\"\n          className={styles.glyph}\n          draggable={false}\n        />\n      );\n    case \"donations\":\n      return (\n        // eslint-disable-next-line @next/next/no-img-element\n        <img src={COFFEE} alt=\"\" className={styles.glyph} draggable={false} />\n      );\n    case \"instagram\":\n    case \"twitter\":\n    case \"discord\":\n    case \"subs\":\n      return <Logo id={id} />;\n    default: {\n      const unreachable: never = id;\n      return unreachable;\n    }\n  }\n}\n\nfunction Logo({ id }: { id: PanelMarkId }) {\n  return <span className={styles.mark} dangerouslySetInnerHTML={{ __html: PANEL_MARK_SVG[id] }} />;\n}\n\nfunction Panel({ panel }: { panel: TwitchPanel }) {\n  return (\n    <article className={styles.panel}>\n      {/* eslint-disable-next-line @next/next/no-img-element */}\n      <img\n        src={footerConfig.artwork.src}\n        alt=\"\"\n        width={footerConfig.artwork.width}\n        height={footerConfig.artwork.height}\n        draggable={false}\n        className={styles.forest}\n      />\n      <div className={styles.content}>\n        <p className={styles.eyebrow}>{panel.eyebrow}</p>\n        <div className={styles.heading}>\n          <Mark id={panel.id} />\n          <h3 className={styles.title}>{panel.title}</h3>\n        </div>\n        {\"body\" in panel ? <p className={styles.body}>{panel.body}</p> : null}\n        {hasLines(panel) ? (\n          <div className={styles.card}>\n            {panel.lines.map((line) => (\n              <p key={line} className={styles.line}>\n                {line}\n              </p>\n            ))}\n          </div>\n        ) : null}\n      </div>\n    </article>\n  );\n}\n\nexport function TwitchPanels({\n  layout,\n}: {\n  layout: StreamLayout;\n  preview?: boolean;\n}) {\n  return (\n    <OverlayRoot>\n      <div className={styles.set} data-layout={layout}>\n        {TWITCH_PANELS.map((panel) => (\n          <Panel key={panel.id} panel={panel} />\n        ))}\n      </div>\n    </OverlayRoot>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/stream/overlay-root.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function OverlayRoot({\n  children,\n  className,\n}: {\n  children: ReactNode;\n  className?: string;\n}) {\n  return (\n    <div\n      className={cn(\n        \"@container relative h-full w-full overflow-hidden pointer-events-none\",\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    },
+    {
+      "path": "src/components/stream/twitch-panels.module.css",
+      "type": "registry:component",
+      "content": ".set {\n  display: grid;\n  height: 100%;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  grid-template-rows: repeat(2, minmax(0, 1fr));\n  gap: 1.5cqw;\n  padding: 1.8cqw;\n}\n\n.panel {\n  position: relative;\n  container-type: inline-size;\n  overflow: hidden;\n  background: #fff;\n  color: #171717;\n}\n\n.forest {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: auto;\n  pointer-events: none;\n  user-select: none;\n}\n\n.content {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  height: 62%;\n  flex-direction: column;\n  justify-content: flex-end;\n  padding: 0 7cqw 3.2cqw;\n}\n\n.eyebrow {\n  font-family: var(--font-mono), ui-monospace, monospace;\n  font-size: 3.4cqw;\n  letter-spacing: 0.16em;\n  text-transform: uppercase;\n  color: rgba(23, 23, 23, 0.52);\n}\n\n.heading {\n  display: flex;\n  align-items: center;\n  gap: 3cqw;\n  margin-top: 1.6cqw;\n}\n\n.mark,\n.glyph {\n  display: block;\n  width: 9cqw;\n  height: 9cqw;\n  flex-shrink: 0;\n}\n\n.mark svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.glyph {\n  object-fit: contain;\n}\n\n.title {\n  font-family: var(--font-serif), ui-serif, Georgia, serif;\n  font-size: 8.2cqw;\n  font-weight: 500;\n  font-style: italic;\n  line-height: 1;\n}\n\n.body {\n  margin-top: 3cqw;\n  max-width: 26ch;\n  font-size: 4cqw;\n  line-height: 1.4;\n  color: rgba(23, 23, 23, 0.78);\n}\n\n.card {\n  margin-top: 3cqw;\n  border-radius: 2.2cqw;\n  border: 1px dashed rgba(23, 23, 23, 0.28);\n  background: #fff;\n  padding: 2.6cqw 3cqw;\n}\n\n.line {\n  font-family: var(--font-mono), ui-monospace, monospace;\n  font-size: 3.6cqw;\n  line-height: 1.45;\n  letter-spacing: 0.02em;\n  color: #171717;\n}\n\n.line + .line {\n  margin-top: 0.6cqw;\n}\n"
+    }
+  ]
+}

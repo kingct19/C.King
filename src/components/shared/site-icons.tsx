@@ -4,10 +4,17 @@ import {
   Activity01Icon,
   Add01Icon,
   AlertCircleIcon,
+  AnalyticsDownIcon,
+  AnalyticsUpIcon,
+  ArrowBigDown as ArrowBigDownGlyph,
+  ArrowBigUp as ArrowBigUpGlyph,
   ArrowDown01Icon,
   ArrowLeft02Icon,
   ArrowRight02Icon,
   ArrowUpRight01Icon,
+  Comment01Icon,
+  GithubIcon,
+  Mail01Icon,
   BookmarkCheck01Icon,
   Cancel01Icon,
   CircleArrowDown02Icon,
@@ -71,6 +78,8 @@ export const ArrowDownCircleIcon = createSiteIcon(CircleArrowDown02Icon);
 export const ArrowLeft = createSiteIcon(ArrowLeft02Icon);
 export const ArrowRight = createSiteIcon(ArrowRight02Icon);
 export const ArrowRightIcon = ArrowRight;
+export const ArrowBigDown = createSiteIcon(ArrowBigDownGlyph);
+export const ArrowBigUp = createSiteIcon(ArrowBigUpGlyph);
 export const ArrowUpRight = createSiteIcon(ArrowUpRight01Icon);
 export const BookmarkCheckIcon = createSiteIcon(BookmarkCheck01Icon);
 export const Check = createSiteIcon(Tick02Icon);
@@ -85,6 +94,7 @@ export const Focus = createSiteIcon(Target02Icon);
 export const FolderOpen = createSiteIcon(FolderOpenIcon);
 export const ForwardIcon = createSiteIcon(Share08Icon);
 export const Gamepad2 = createSiteIcon(GameController03Icon);
+export const Github = createSiteIcon(GithubIcon);
 export const HeartHandshake = createSiteIcon(HandshakeIcon);
 export const Home = createSiteIcon(Home03Icon);
 export const ImagePlus = createSiteIcon(ImageAdd01Icon);
@@ -93,6 +103,8 @@ export const Link = createSiteIcon(Link01Icon);
 export const ListTodo = createSiteIcon(Task01Icon);
 export const Loader2 = createSiteIcon(Loading03Icon);
 export const LockKeyhole = createSiteIcon(SquareLock02Icon);
+export const Mail = createSiteIcon(Mail01Icon);
+export const Message = createSiteIcon(Comment01Icon);
 export const MessageSquareQuote = createSiteIcon(MessageSquareQuoteIcon);
 export const Monitor = createSiteIcon(ComputerIcon);
 export const Moon = createSiteIcon(Moon02Icon);
@@ -108,6 +120,8 @@ export const Sun = createSiteIcon(Sun03Icon);
 export const SwatchBook = createSiteIcon(ColorPickerIcon);
 export const Swords = createSiteIcon(Sword03Icon);
 export const Terminal = createSiteIcon(CommandLineIcon);
+export const TrendingDown = createSiteIcon(AnalyticsDownIcon);
+export const TrendingUp = createSiteIcon(AnalyticsUpIcon);
 export const Tv = createSiteIcon(Tv01Icon);
 export const Upload = createSiteIcon(Upload01Icon);
 export const X = createSiteIcon(Cancel01Icon);

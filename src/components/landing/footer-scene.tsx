@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { motion, useReducedMotion, useSpring, type Variants } from "motion/react";
 import { DiscordStatus } from "@/components/landing/discord-status";
+import { TrazoColophon } from "@/components/landing/trazo-colophon";
 import { LongJumpEgg } from "@/components/landing/long-jump/long-jump-game";
 import { footerConfig } from "@/config/site";
 import { MOTION_EASE } from "@/lib/motion";
@@ -156,6 +157,9 @@ export function FooterScene({ children }: { children: ReactNode }) {
           <p className="text-center font-mono text-[11px] leading-relaxed tracking-[0.06em] text-muted-foreground">
             {footerConfig.credit}
           </p>
+        </motion.div>
+        <motion.div data-reveal="" variants={itemVariants} className="mt-4">
+          <TrazoColophon />
         </motion.div>
       </motion.div>
 

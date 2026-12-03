@@ -220,7 +220,7 @@ export const PROJECT_PAGES: ProjectPage[] = [
     title: "Elevate Solar",
     period: "2025",
     summary:
-      "Marketing and lead-generation platform for Elevate Solar — built while serving as Head of Technology.",
+      "Marketing and lead-generation platform for Elevate Solar — built while serving as Head of Technology and full-stack engineer.",
     href: "https://www.elevate-solar.com",
     previewImage: "/images/projects/elevate-solar.webp",
     tags: ["Next.js", "Web Development", "Solar", "TypeScript"],

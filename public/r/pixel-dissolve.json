@@ -1,0 +1,21 @@
+{
+  "name": "pixel-dissolve",
+  "type": "registry:ui",
+  "title": "Pixel dissolve",
+  "description": "A dithered fade that lets scrolling content dissolve into the edge of the page. It follows the muted token in light and dark.",
+  "author": "Chandler King <https://chandlerking.dev>",
+  "categories": [
+    "effects",
+    "layout"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/pixel-dissolve.tsx",
+      "type": "registry:ui",
+      "content": "/* Pixelated bottom fade: a background-colored checkerboard dither whose\n   density steps up toward the screen edge, so content scrolling under the\n   footer dissolves into pixels instead of only blurring away. Token driven,\n   follows light/dark. Pairs with ProgressiveBlur in the fixed bottom band. */\n\n/* Five discrete alpha bands (bottom to top). Band height stays a multiple of\n   the 4px checker cell so the dither steps align to whole pixel rows. */\nconst DISSOLVE_MASK =\n  \"linear-gradient(to top, black 0% 20%, rgba(0,0,0,0.8) 20% 40%, rgba(0,0,0,0.6) 40% 60%, rgba(0,0,0,0.4) 60% 80%, rgba(0,0,0,0.2) 80% 100%)\";\n\nexport function PixelDissolve({ height = \"40px\" }: { height?: string }) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className=\"pointer-events-none absolute inset-x-0 bottom-0 z-20\"\n      style={{\n        height,\n        // 8px tile of 4px quadrant squares: one repeating-conic quadrant pair\n        // per tile produces the 2x2 checkerboard. muted keeps the squares\n        // visible against both the dark and light background.\n        backgroundImage:\n          \"repeating-conic-gradient(var(--muted) 0% 25%, transparent 0% 50%)\",\n        backgroundSize: \"8px 8px\",\n        WebkitMaskImage: DISSOLVE_MASK,\n        maskImage: DISSOLVE_MASK,\n      }}\n    />\n  );\n}\n"
+    }
+  ],
+  "docs": "## Installation\n\n```bash\nnpx shadcn@latest add https://chandlerking.dev/r/pixel-dissolve.json\n```\n\nPlace `PixelDissolve` on the bottom edge of a fixed band. It uses the `muted` token, so it follows light and dark without extra colors."
+}

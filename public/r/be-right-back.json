@@ -1,0 +1,32 @@
+{
+  "name": "be-right-back",
+  "type": "registry:component",
+  "title": "Be right back",
+  "description": "A see-through hold so the camera stays visible.",
+  "author": "Chandler King <https://chandlerking.dev>",
+  "categories": [
+    "stream"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/stream/be-right-back.tsx",
+      "type": "registry:component",
+      "content": "import type { CSSProperties } from \"react\";\n\nimport { OverlayRoot } from \"@/components/stream/overlay-root\";\nimport { footerConfig } from \"@/config/site\";\nimport { STREAM_COPY } from \"@/config/stream-copy\";\nimport type { StreamLayout } from \"@/config/stream-components\";\nimport { cn } from \"@/lib/utils\";\n\nconst DEFAULTS = STREAM_COPY[\"be-right-back\"];\n\nconst night = {\n  \"--foreground\": \"oklch(0.985 0 0)\",\n} as CSSProperties;\n\nexport function BeRightBack({\n  layout,\n  title = DEFAULTS.title,\n}: {\n  layout: StreamLayout;\n  preview?: boolean;\n  title?: string;\n}) {\n  const mobile = layout === \"mobile\";\n  const line = title ?? DEFAULTS.title ?? \"\";\n\n  return (\n    <OverlayRoot>\n      <div style={night} className=\"absolute inset-0 text-foreground\">\n        <div className=\"absolute inset-0 bg-black/50\" />\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img\n          src={footerConfig.artwork.src}\n          alt=\"\"\n          width={footerConfig.artwork.width}\n          height={footerConfig.artwork.height}\n          draggable={false}\n          className={cn(\n            \"pointer-events-none absolute left-1/2 z-10 w-full max-w-none -translate-x-1/2 select-none\",\n            mobile ? \"bottom-0\" : \"top-[56%]\",\n          )}\n        />\n        <p\n          className={cn(\n            \"absolute inset-x-0 z-20 text-balance px-[8cqw] text-center font-serif leading-snug font-medium italic\",\n            mobile\n              ? \"top-1/2 -translate-y-1/2 text-[7.2cqw]\"\n              : \"top-[34%] text-[3.6cqw]\",\n          )}\n        >\n          {line}\n        </p>\n      </div>\n    </OverlayRoot>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/stream/overlay-root.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function OverlayRoot({\n  children,\n  className,\n}: {\n  children: ReactNode;\n  className?: string;\n}) {\n  return (\n    <div\n      className={cn(\n        \"@container relative h-full w-full overflow-hidden pointer-events-none\",\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ]
+}

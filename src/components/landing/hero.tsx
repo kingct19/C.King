@@ -1,48 +1,15 @@
 "use client";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { WritingUnderline } from "./writing-underline";
+import { VerseText } from "@/components/verse-text";
 import { heroConfig } from "@/config/hero";
-import { AVAILABILITY, CALENDLY_URL, RESUME, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
-import { RotatingGlobe } from "./rotating-globe";
-import { motion, Variants } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { CrtMonitor, Earth } from "trazo-stickers";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useHaptic } from "react-haptic";
-import { ArrowUpRight, FileDownIcon } from "lucide-react";
 
-const entryTransition = {
-  duration: 0.2,
-  ease: [0.22, 1, 0.36, 1] as const,
-};
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.035,
-      delayChildren: 0,
-    },
-  },
-};
-const wordVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    filter: "blur(4px)",
-    y: 6,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      type: "spring",
-      stiffness: 360,
-      damping: 28,
-      mass: 0.8,
-    },
-  },
-};
+import styles from "./hero.module.css";
 
 const locationTimeFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: siteConfig.personal.location.timeZone,
@@ -56,13 +23,17 @@ export function Hero() {
   const { vibrate } = useHaptic();
   const vibrateAudio = useRef<HTMLAudioElement>(null);
   const lastWaveTrackRef = useRef<number>(0);
-  const [isLocationHovered, setIsLocationHovered] = useState(false);
   const [isLocationTooltipOpen, setIsLocationTooltipOpen] = useState(false);
   const [locationTime, setLocationTime] = useState<string | null>(null);
 
   const [beforeHighlight, afterHighlight] = heroConfig.description.split(
     heroConfig.descriptionHighlight,
   );
+  const headlineAfter = heroConfig.headlineAfter
+    ? /^[.,!?;:]/.test(heroConfig.headlineAfter)
+      ? heroConfig.headlineAfter
+      : ` ${heroConfig.headlineAfter}`
+    : "";
 
   const handleWaveAudio = (play: boolean, interactionType: "hover" | "touch" = "hover") => {
     const audio = vibrateAudio.current;
@@ -109,81 +80,95 @@ export function Hero() {
   }, []);
 
   return (
-    <motion.section
-      className="no-js-visible relative z-20 space-y-4 px-6 pt-4"
-      initial={{ y: 24 }}
-      animate={{ y: 0 }}
-      transition={entryTransition}
-    >
-      <div className="flex flex-col items-start gap-6">
-        <div className="space-y-2">
-          <motion.p
-            className="no-js-visible mb-4 flex flex-wrap gap-x-1.5 gap-y-1 items-center text-lg font-mono font-semibold tracking-wide"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {heroConfig.greeting.split(" ").map((word, index) => (
-              <motion.span
-                key={index}
-                variants={wordVariants}
-                className="font-serif inline-block"
-              >
-                {word}
-              </motion.span>
-            ))}
+    <section className="relative z-20 space-y-4 px-6 pt-0">
+      <div className="flex flex-col items-start gap-2">
+        <div className="w-full min-w-0 space-y-2">
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-1 overflow-visible max-sm:justify-between">
+            <div className="flex min-w-0 items-end gap-2 overflow-visible text-xl font-mono font-semibold tracking-wide sm:text-2xl">
+              <VerseText
+                text={heroConfig.greeting}
+                className="font-serif"
+                style={
+                  {
+                    "--vt-ink": "var(--foreground)",
+                    "--vt-blend": "var(--verse-text-blend, multiply)",
+                    "--vt-leading": "inherit",
+                  } as CSSProperties
+                }
+              />
+              <span className={`${styles.wave} no-js-visible relative z-10 flex items-end overflow-visible`}>
+                <span
+                  className="inline-flex items-end overflow-visible leading-none"
+                  onMouseEnter={() => {
+                    vibrate();
+                    handleWaveAudio(true, "hover");
+                  }}
+                  onMouseLeave={() => handleWaveAudio(false)}
+                  onFocus={() => handleWaveAudio(true, "hover")}
+                  onBlur={() => handleWaveAudio(false)}
+                  onTouchStart={() => handleWaveAudio(true, "touch")}
+                  onTouchEnd={() => handleWaveAudio(false)}
+                >
+                  {typeof heroConfig.waveEmoji === "string" ? (
+                    <span
+                      className="inline-block hover:animate-wave"
+                      style={{ transformOrigin: "70% 70%" }}
+                    >
+                      {heroConfig.waveEmoji}
+                    </span>
+                  ) : (
+                    <heroConfig.waveEmoji
+                      size={52}
+                      loading="eager"
+                      className="transition-transform duration-200 ease-out motion-safe:hover:scale-110 motion-reduce:transition-none"
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
+              </span>
+            </div>
             <span
-              className="inline-block text-2xl hover:animate-wave"
-              onMouseEnter={() => {
-                vibrate();
-                handleWaveAudio(true, "hover");
-              }}
-              onMouseLeave={() => handleWaveAudio(false)}
-              onFocus={() => handleWaveAudio(true, "hover")}
-              onBlur={() => handleWaveAudio(false)}
-              onTouchStart={() => handleWaveAudio(true, "touch")}
-              onTouchEnd={() => handleWaveAudio(false)}
-              style={{ transformOrigin: "70% 70%" }}
-            >
-              {typeof heroConfig.waveEmoji === "string" ? (
-                heroConfig.waveEmoji
-              ) : (
-                <heroConfig.waveEmoji className="fill-current" />
-              )}
-            </span>
-          </motion.p>
+              aria-hidden="true"
+              className={`${styles.dot} no-js-visible size-2 rounded-full bg-muted ring-1 ring-inset ring-muted max-sm:hidden`}
+            />
+            <Tooltip onOpenChange={setIsLocationTooltipOpen}>
+              <TooltipTrigger className="group micro-transition flex min-h-4 shrink-0 items-center whitespace-nowrap rounded-sm text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 hover:text-foreground sm:text-sm">
+                <span className={`${styles.location} no-js-visible flex items-center gap-1.5`}>
+                  <Earth
+                    size={18}
+                    className="shrink-0 transition-transform duration-300 ease-out motion-safe:group-hover:rotate-12 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:rotate-12 motion-safe:group-focus-visible:scale-110 motion-reduce:transition-none"
+                    aria-hidden="true"
+                  />
+                  <span className="inline-block font-sans">
+                    {siteConfig.personal.location.label}
+                  </span>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                <span className="font-sans text-xs tracking-wider">
+                  {locationTime ?? "--:--:--"}
+                </span>
+              </TooltipContent>
+            </Tooltip>
+          </div>
 
-          <motion.h1
-            className="no-js-visible text-lg sm:text-xl md:text-2xl font-semibold leading-[1.05] tracking-tight text-balance"
-            initial={{ y: 12 }}
-            animate={{ y: 0 }}
-            transition={{ ...entryTransition, delay: 0.08 }}
+          <h1
+            className={`${styles.headline} no-js-visible text-sm font-normal leading-relaxed tracking-normal text-foreground`}
           >
-            <span className="whitespace-nowrap">
+            <span>
               {heroConfig.headlineBefore}{" "}
-              <span className="underline decoration-border/50 underline-offset-4 sm:hidden">
-                {heroConfig.highlightedPhrases[0]}
-              </span>
-              <span className="hidden sm:inline">
-                <WritingUnderline delay={0.22}>
-                  {heroConfig.highlightedPhrases[0]}
-                </WritingUnderline>
-              </span>
+              <CrtMonitor
+                size="1.15em"
+                className={`${styles.headlineSticker} no-js-visible`}
+              />{" "}
+              {heroConfig.highlightedPhrases[0]}
             </span>{" "}
-            <span className="whitespace-nowrap">
-              in{" "}
-              <WritingUnderline delay={0.36}>
-                {heroConfig.highlightedPhrases[1]}
-              </WritingUnderline>
-            </span>{" "}
-            {heroConfig.headlineAfter}
-          </motion.h1>
+            <span>in {heroConfig.highlightedPhrases[1]}</span>
+            {headlineAfter}
+          </h1>
 
-          <motion.p
-            className="no-js-visible mt-4 text-sm text-muted-foreground max-sm:text-sm"
-            initial={{ y: 12 }}
-            animate={{ y: 0 }}
-            transition={{ ...entryTransition, delay: 0.14 }}
+          <p
+            className={`${styles.description} no-js-visible mt-2 text-sm text-muted-foreground max-sm:text-xs`}
           >
             {afterHighlight === undefined ? (
               heroConfig.description
@@ -196,71 +181,11 @@ export function Hero() {
                 {afterHighlight}
               </>
             )}
-          </motion.p>
-
-          <motion.div
-            className="no-js-visible mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...entryTransition, delay: 0.2 }}
-          >
-            <Tooltip onOpenChange={setIsLocationTooltipOpen}>
-              <TooltipTrigger
-                className="micro-transition flex items-center gap-1.5 rounded-sm py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 hover:text-foreground"
-                onMouseEnter={() => setIsLocationHovered(true)}
-                onMouseLeave={() => setIsLocationHovered(false)}
-                onFocus={() => setIsLocationHovered(true)}
-                onBlur={() => setIsLocationHovered(false)}
-              >
-                <RotatingGlobe isHovered={isLocationHovered} />
-                <span className="font-sans">
-                  {siteConfig.personal.location.label}
-                </span>
-              </TooltipTrigger>
-              <TooltipContent>
-                <span className="font-sans text-xs tracking-wider">
-                  {locationTime ?? "--:--:--"} (Central Time)
-                </span>
-              </TooltipContent>
-            </Tooltip>
-
-            <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-500/10 px-2 py-0.5 font-sans text-xs text-emerald-600 dark:text-emerald-400">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
-              </span>
-              {AVAILABILITY.label}
-            </span>
-          </motion.div>
-
-          <motion.div
-            className="no-js-visible pt-2 flex flex-wrap items-center gap-2.5"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...entryTransition, delay: 0.24 }}
-          >
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="micro-press inline-flex h-8 items-center gap-1.5 rounded-md bg-foreground px-3 text-xs font-medium text-background transition-opacity hover:opacity-90"
-            >
-              Book a 30-min scoping call
-              <ArrowUpRight className="size-3.5" />
-            </a>
-            <a
-              href={RESUME.href}
-              download={RESUME.filename}
-              className="micro-press inline-flex h-8 items-center gap-1.5 rounded-md border border-dashed bg-background px-3 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
-            >
-              <FileDownIcon className="size-3.5" />
-              {RESUME.label}
-            </a>
-          </motion.div>
+          </p>
         </div>
       </div>
 
       <audio src="/vibration.mp3" ref={vibrateAudio} loop preload="none" />
-    </motion.section>
+    </section>
   );
 }

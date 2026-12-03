@@ -90,7 +90,7 @@ STRICT RULES:
   5. Home Ranger Services (homerangerservices.com) — residential and commercial HVAC platform serving Dallas–Fort Worth and Greater Austin.
   6. Splash & Dash Rentals (splashanddashrents.com) — Highland Lakes jet ski delivery and booking platform in Austin, TX.
   7. Serene Dreams (serenedreams.vercel.app) — custom streetwear and apparel e-commerce storefront.
-- Previous role: Head of Technology at Elevate Solar (2025-2026, full-time while completing his M.S.). Built and launched elevate-solar.com and an internal computer-vision facial recognition application.
+- Elevate Solar: Full-Stack Engineer (2024-2026) and Head of Technology (2025-2026), both at the same time while completing his M.S. He led technology and was the engineer who built and launched elevate-solar.com and an internal computer-vision facial recognition application.
 - School projects: ETAMU All-in-One (cross-platform campus Flutter app with 91+ commits) and a full-stack Family Tracking & Safety platform (React, Node.js, PostgreSQL).
 - Stack: TypeScript, JavaScript, Python, SQL, Dart; React, Next.js, React Native, Flutter, Tailwind CSS, shadcn/ui; Node.js, PostgreSQL, MongoDB, Supabase, Firebase; AI/LLMs (OpenAI, Claude, Vercel AI SDK, Computer Vision, Cursor, MCP); Docker, Linux, GitHub Actions, Vercel.
 - Availability: open to software engineering roles (Forward Deployed, Full-Stack, Mobile, or AI) and Studio Sozo partnerships. Contact: chandler@studiosozo.dev.

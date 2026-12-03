@@ -16,10 +16,30 @@ export type SectionId =
   | "bookshelf"
   | "certifications"
   | "sponsors"
+  | "insights"
   | "contact";
 
 export interface SectionFlags {
   [key: string]: boolean;
+}
+
+export interface InsightPoint {
+  date: string;
+  visitors: number;
+  pageviews: number;
+}
+
+export interface InsightSummary {
+  visitors: number;
+  sessions: number;
+  pageviews: number;
+  averageEngagedSeconds: number | null;
+}
+
+export interface InsightReport {
+  points: InsightPoint[];
+  summary: InsightSummary;
+  previous: InsightSummary;
 }
 
 export interface SectionNoteConfig {
@@ -303,7 +323,75 @@ export interface Certification {
   icon?: LinkCardIcon;
 }
 
+export interface Sponsor {
+  id: string;
+  name: string;
+  date?: string;
+  url?: string;
+  logo?: string;
+  /** Hover note, used for credits that are not paid seats. */
+  note?: string;
+  seat?: number;
+  order: number;
+  enabled?: boolean;
+  paymentId?: string;
+  claimed?: boolean;
+}
+
+export interface SponsorTier {
+  id: string;
+  name: string;
+  price: number;
+  duration: string;
+  description: string;
+  perks: string[];
+  featured?: boolean;
+  order: number;
+  enabled?: boolean;
+}
+
+export interface SponsorsSectionConfig {
+  label: string;
+  heading: string;
+  description: string;
+  thanks: string;
+  supportLabel: string;
+  supportNote: string;
+  tiers: SponsorTier[];
+}
+
+export interface SponsorSupportLink {
+  id: string;
+  label: string;
+  href: string;
+  icon: "mail" | "github" | "coffee";
+  order: number;
+  enabled?: boolean;
+}
+
+export interface SponsorPagePoint {
+  label: string;
+  description: string;
+}
+
+export interface SponsorPageConfig {
+  title: string;
+  tagline: string;
+  description: string;
+  mascotCaption: string;
+  whyHeading: string;
+  why: SponsorPagePoint[];
+  tierHeading: string;
+  stepsHeading: string;
+  steps: SponsorPagePoint[];
+  ctaHeading: string;
+  ctaDescription: string;
+}
+
 export type ComponentIcon =
+  | "press-button"
+  | "usage"
+  | "bookshelf"
   | "home"
   | "testimonial"
   | "reactions"
@@ -334,6 +422,69 @@ export type ComponentIcon =
   | "alert"
   | "webcam"
   | "transition";
+
+export interface ComponentDoc {
+  id: string;
+  title: string;
+  description: string;
+  summary?: string;
+  icon: ComponentIcon;
+  demoPath: string;
+  docPath: string;
+  order: number;
+  enabled?: boolean;
+  new?: boolean;
+}
+
+export interface PlaygroundPalette {
+  id: string;
+  label: string;
+  colors: string[];
+}
+
+export type PlaygroundControl =
+  | {
+      kind: "palette";
+      key: string;
+      label?: string;
+      default: string;
+    }
+  | {
+      kind: "slider";
+      key: string;
+      label: string;
+      min: number;
+      max: number;
+      step: number;
+      default: number;
+      format?: (value: number) => string;
+    }
+  | {
+      kind: "toggle";
+      key: string;
+      label: string;
+      description?: string;
+      default: boolean;
+    }
+  | {
+      kind: "segmented";
+      key: string;
+      label: string;
+      options: Array<{ value: string; label: string }>;
+      default: string;
+    };
+
+export type PlaygroundValues = Record<string, string | number | boolean>;
+
+export interface PlaygroundSchema {
+  componentName: string;
+  controls: PlaygroundControl[];
+  omitFromSnippet?: string[];
+  resolve: (
+    values: PlaygroundValues,
+    palette: PlaygroundPalette,
+  ) => Record<string, unknown>;
+}
 
 export interface SiteNavigationItem {
   id: string;

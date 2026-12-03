@@ -151,7 +151,7 @@ export const projectsConfig: Project[] = [
     id: "elevate-solar",
     title: "Elevate Solar — Solar Panel Installation & Lead-Gen Platform",
     description:
-      "Conversion-focused marketing and lead-generation platform for Elevate Solar, where I served as Head of Technology.",
+      "Conversion-focused marketing and lead-generation platform for Elevate Solar, where I was Head of Technology and the full-stack engineer.",
     image: "/images/projects/elevate-solar.webp",
     imageAlt: "Elevate Solar Website",
     href: "https://www.elevate-solar.com",
@@ -159,7 +159,7 @@ export const projectsConfig: Project[] = [
     tags: ["Next.js", "Web Development", "Solar", "TypeScript"],
     metrics: [
       { icon: "chart", label: "Conversion-focused UX" },
-      { icon: "users", label: "Head of Technology" },
+      { icon: "users", label: "Head of Technology & Engineer" },
     ],
     year: 2025,
     status: "shipped",

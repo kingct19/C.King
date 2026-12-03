@@ -530,39 +530,3 @@ export function LocationPinCutoutIcon(props: ComponentIconProps) {
   );
 }
 
-const componentIcons: Record<ComponentIcon, ComponentType<ComponentIconProps>> = {
-  home: HomeIcon,
-  testimonial: TestimonialIcon,
-  reactions: ReactionsIcon,
-  todo: TodoIcon,
-  globe: DottedWorldMapIcon,
-  terminal: CopyCommandBlockIcon,
-  git: GitHubMapIcon,
-  folder: ProjectExplorerIcon,
-  blur: ProgressiveBlurIcon,
-  slider: InfiniteSliderIcon,
-  carousel: CarouselIcon,
-  theme: ModeTogglerIcon,
-  appearance: ThemeSwitcherIcon,
-  pills: StackPillsIcon,
-  channels: ContactChannelsIcon,
-  rail: SectionRailIcon,
-  bars: ProgressBarsIcon,
-  stack: GlyphCardIcon,
-  command: CommandPaletteIcon,
-  sparkles: SparklesIcon,
-  prompt: PromptBarIcon,
-  models: ModelPickerIcon,
-  status: WorkflowStatusIcon,
-  snake: SnakeIcon,
-  rolodex: RolodexIcon,
-  overlay: OverlayIcon,
-  banner: BannerIcon,
-  alert: AlertIcon,
-  webcam: WebcamIcon,
-  transition: TransitionIcon,
-};
-
-export function getComponentIcon(name: ComponentIcon) {
-  return componentIcons[name];
-}

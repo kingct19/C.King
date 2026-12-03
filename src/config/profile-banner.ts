@@ -1,7 +1,7 @@
 import type { ProfileBannerSticker } from "@/config/types";
 
 export const profileBannerConfig = {
-  label: "A few things from my desk",
+  label: "Pine forest hanging from the top of the page",
   profileLabel: "Animate my profile sticker",
   profileSoundSrc: "/profile-pop.mp3",
   profileSrc: "/images/chandler-walking-sticker.webp",

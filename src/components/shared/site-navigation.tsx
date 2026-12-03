@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Plus } from "@/components/shared/site-icons";
-import { getComponentIcon } from "@/components/showcase/component-icons";
+import { getComponentIcon, getStickerIcon } from "@/components/showcase/trazo-component-icon";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { navigationConfig, navigationItems } from "@/config/navigation";
 import type { SiteNavigationItem } from "@/config/types";
@@ -20,9 +20,16 @@ export function isNavigationItemActive(item: SiteNavigationItem, pathname: strin
   return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
 }
 
+const routeStickerIds: Record<string, string> = {
+  components: "crayon-box",
+  sponsor: "double-hearts",
+};
+
 export const siteNavigationItems = navigationItems.map((item) => ({
   ...item,
-  Icon: getComponentIcon(item.icon),
+  Icon: routeStickerIds[item.id]
+    ? getStickerIcon(routeStickerIds[item.id])
+    : getComponentIcon(item.icon),
 }));
 
 export function SiteNavigationMenu() {

@@ -1,0 +1,355 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "chandlerking",
+  "homepage": "https://chandlerking.dev",
+  "items": [
+    {
+      "name": "pixel-dissolve",
+      "type": "registry:ui",
+      "title": "Pixel dissolve",
+      "description": "A dithered fade that lets scrolling content dissolve into the edge of the page. It follows the muted token in light and dark.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "effects",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/pixel-dissolve.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "## Installation\n\n```bash\nnpx shadcn@latest add https://chandlerking.dev/r/pixel-dissolve.json\n```\n\nPlace `PixelDissolve` on the bottom edge of a fixed band. It uses the `muted` token, so it follows light and dark without extra colors."
+    },
+    {
+      "name": "braille-loader",
+      "type": "registry:ui",
+      "title": "Braille loader",
+      "description": "A text loader that cycles braille patterns. Reduced motion keeps the first frame.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "feedback",
+        "loading"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/braille-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/braille-loader.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "## Installation\n\n```bash\nnpx shadcn@latest add https://chandlerking.dev/r/braille-loader.json\n```\n\n```tsx\nimport { BrailleLoader } from \"@/components/ui/braille-loader\"\n\n<BrailleLoader variant=\"orbit\" label=\"Loading\" />\n```"
+    },
+    {
+      "name": "starting-soon",
+      "type": "registry:component",
+      "title": "Starting soon",
+      "description": "The site footer, with the pine forest, as a waiting scene.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/starting-soon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "lower-third",
+      "type": "registry:component",
+      "title": "Lower third",
+      "description": "A name plate that sits on the lower third of the frame.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/lower-third.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "follow-alert",
+      "type": "registry:component",
+      "title": "Follow alert",
+      "description": "A coffee pour that plays on a new follow.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/follow-alert.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "webcam-frame",
+      "type": "registry:component",
+      "title": "Webcam frame",
+      "description": "A dashed camera card.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/webcam-frame.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stinger",
+      "type": "registry:component",
+      "title": "Stinger",
+      "description": "A full-canvas wipe with the C.KING wordmark.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/stinger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "twitch-banner",
+      "type": "registry:component",
+      "title": "Twitch banner",
+      "description": "Starting soon, as a still 1200×480 banner.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/twitch-banner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/banner-scene.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "offline-banner",
+      "type": "registry:component",
+      "title": "Offline banner",
+      "description": "The offline screen, without the pine forest.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/offline-banner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/banner-scene.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "be-right-back",
+      "type": "registry:component",
+      "title": "Be right back",
+      "description": "A see-through hold so the camera stays visible.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/be-right-back.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sub-alert",
+      "type": "registry:component",
+      "title": "Sub alert",
+      "description": "A new sub walks into the coffee shop.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/sub-alert.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "twitch-panels",
+      "type": "registry:component",
+      "title": "Twitch panels",
+      "description": "Six channel panels in the footer style.",
+      "author": "Chandler King <https://chandlerking.dev>",
+      "categories": [
+        "stream"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/stream/twitch-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/stream/overlay-root.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/components/stream/twitch-panels.module.css",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

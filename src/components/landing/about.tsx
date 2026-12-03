@@ -2,6 +2,7 @@ import { aboutGreetings, aboutItems, siteConfig } from "@/config/site";
 import { AboutChat } from "@/components/site/about-chat";
 import { AboutGreeting } from "./about-greeting";
 import { AboutIllustration } from "./about-illustration";
+import { AboutMascots } from "./about-mascots";
 
 export const About = () => {
   return (
@@ -23,6 +24,7 @@ export const About = () => {
           </li>
         ))}
       </ul>
+      <AboutMascots />
 
       <div className="border-t border-dashed px-6 pt-4 pb-2">
         <AboutChat />

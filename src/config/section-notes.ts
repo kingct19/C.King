@@ -1,9 +1,13 @@
 import type { SectionId, SectionNoteConfig } from "@/config/types";
 
 export const sectionNotes: Partial<Record<SectionId, SectionNoteConfig>> = {
+  insights: {
+    text: "Visitors and\nviews, plus GitHub",
+    side: "right",
+  },
   components: {
-    text: "Drop these on\nOBS or TikTok",
-    side: "left",
+    text: "Copy, paste,\nmake it yours",
+    side: "right",
   },
   projects: {
     text: "Shipped from zero\nto production",

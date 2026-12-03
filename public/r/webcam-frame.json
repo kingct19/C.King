@@ -1,0 +1,32 @@
+{
+  "name": "webcam-frame",
+  "type": "registry:component",
+  "title": "Webcam frame",
+  "description": "A dashed camera card.",
+  "author": "Chandler King <https://chandlerking.dev>",
+  "categories": [
+    "stream"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/stream/webcam-frame.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\n\nimport { OverlayRoot } from \"@/components/stream/overlay-root\";\nimport { footerConfig } from \"@/config/site\";\nimport type { StreamLayout } from \"@/config/stream-components\";\nimport { cn } from \"@/lib/utils\";\n\nconst night = {\n  \"--background\": \"#000000\",\n  \"--foreground\": \"oklch(0.985 0 0)\",\n  \"--muted\": \"oklch(0.269 0 0)\",\n  \"--muted-foreground\": \"oklch(0.708 0 0)\",\n  \"--border\": \"oklch(1 0 0 / 18%)\",\n} as CSSProperties;\n\nexport function WebcamFrame({\n  layout,\n  preview = false,\n}: {\n  layout: StreamLayout;\n  preview?: boolean;\n}) {\n  const mobile = layout === \"mobile\";\n\n  return (\n    <OverlayRoot>\n      <div\n        style={night}\n        className={cn(\n          \"absolute text-foreground\",\n          mobile\n            ? \"inset-x-0 top-0\"\n            : \"bottom-[5.5cqw] left-[4.2cqw] w-[30cqw]\",\n        )}\n      >\n        <div\n          className={cn(\n            mobile && \"overflow-hidden border-x border-b border-dashed\",\n            mobile && preview && \"bg-background/60\",\n          )}\n        >\n          <div\n            className={cn(\n              \"relative aspect-video overflow-hidden\",\n              mobile ? \"rounded-none\" : \"rounded-lg border border-dashed\",\n              !mobile && (preview ? \"bg-background/60\" : \"bg-transparent\"),\n            )}\n          >\n            {preview ? (\n              <p\n                className={cn(\n                  \"absolute inset-0 grid place-items-center font-mono tracking-[0.18em] text-muted-foreground uppercase\",\n                  mobile ? \"text-[3.4cqw]\" : \"text-[1.35cqw]\",\n                )}\n              >\n                camera\n              </p>\n            ) : null}\n          </div>\n          {mobile ? (\n            <div className=\"relative -mt-[1.05cqw] h-[20cqw]\">\n              {/* The tall peaks sit inset in the artwork, so the strip is\n                  wider than the frame and shifted until those peaks meet\n                  both side borders. */}\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img\n                src={footerConfig.artwork.src}\n                alt=\"\"\n                draggable={false}\n                style={{ width: \"112%\", marginLeft: \"-7.5%\" }}\n                className=\"pointer-events-none relative block h-auto max-w-none select-none\"\n              />\n            </div>\n          ) : null}\n        </div>\n      </div>\n    </OverlayRoot>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/stream/overlay-root.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function OverlayRoot({\n  children,\n  className,\n}: {\n  children: ReactNode;\n  className?: string;\n}) {\n  return (\n    <div\n      className={cn(\n        \"@container relative h-full w-full overflow-hidden pointer-events-none\",\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ]
+}

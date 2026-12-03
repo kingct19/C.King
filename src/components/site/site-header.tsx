@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { label: "About", href: "/#about", sectionId: "about" as const },
   { label: "Experience", href: "/#experience", sectionId: "experience" as const },
   { label: "Projects", href: "/projects" },
-  { label: "Services", href: "/services" },
   { label: "Sozo", href: "/#work-with", sectionId: "work-with" as const },
   { label: "Contact", href: "/#contact", sectionId: "contact" as const },
 ];

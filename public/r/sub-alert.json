@@ -1,0 +1,32 @@
+{
+  "name": "sub-alert",
+  "type": "registry:component",
+  "title": "Sub alert",
+  "description": "A new sub walks into the coffee shop.",
+  "author": "Chandler King <https://chandlerking.dev>",
+  "categories": [
+    "stream"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/stream/sub-alert.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { OverlayRoot } from \"@/components/stream/overlay-root\";\nimport { useViewerQueue } from \"@/components/stream/use-twitch-alerts\";\nimport { STREAM_COPY } from \"@/config/stream-copy\";\nimport type { StreamLayout } from \"@/config/stream-components\";\nimport { cn } from \"@/lib/utils\";\n\nconst DEFAULTS = STREAM_COPY[\"sub-alert\"];\nconst FADE_MS = 700;\n\ntype Phase = \"idle\" | \"loading\" | \"ready\" | \"leaving\" | \"gone\";\n\nexport function SubAlert({\n  layout,\n  preview = false,\n  username,\n  alertKey,\n  demo = false,\n}: {\n  layout: StreamLayout;\n  preview?: boolean;\n  username?: string;\n  alertKey?: string;\n  demo?: boolean;\n}) {\n  const mobile = layout === \"mobile\";\n  const frame = useRef<HTMLIFrameElement>(null);\n  const { name, cycle, finish, replay } = useViewerQueue({\n    preview,\n    initialName: preview ? username || DEFAULTS.username || \"\" : username || \"\",\n    demo,\n    kind: \"sub\",\n    alertKey,\n    platform: layout === \"mobile\" ? \"tiktok\" : \"twitch\",\n  });\n  const [phase, setPhase] = useState<Phase>(name ? \"loading\" : \"idle\");\n  const token = `${cycle}:${name}`;\n  const [seen, setSeen] = useState(token);\n  if (seen !== token) {\n    setSeen(token);\n    setPhase(name ? \"loading\" : \"idle\");\n  }\n  useEffect(() => {\n    if (phase !== \"loading\") return;\n    const timeout = window.setTimeout(() => setPhase(\"gone\"), 12000);\n    return () => window.clearTimeout(timeout);\n  }, [phase]);\n\n  useEffect(() => {\n    const handleMessage = (event: MessageEvent) => {\n      if (\n        event.origin !== location.origin ||\n        event.source !== frame.current?.contentWindow ||\n        event.data?.type !== \"coffee-scene\"\n      ) {\n        return;\n      }\n      if (event.data.status === \"ready\") setPhase(\"ready\");\n      if (event.data.status === \"complete\") setPhase(\"leaving\");\n      if (event.data.status === \"error\") setPhase(\"gone\");\n    };\n    window.addEventListener(\"message\", handleMessage);\n    return () => window.removeEventListener(\"message\", handleMessage);\n  }, []);\n\n  useEffect(() => {\n    if (phase !== \"leaving\") return;\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    const timeout = window.setTimeout(() => setPhase(\"gone\"), reduce ? 150 : FADE_MS);\n    return () => window.clearTimeout(timeout);\n  }, [phase]);\n\n  useEffect(() => {\n    if (phase !== \"gone\") return;\n    const wait = window.setTimeout(() => {\n      if (preview) replay();\n      else finish();\n    }, preview ? 700 : 400);\n    return () => window.clearTimeout(wait);\n  }, [finish, phase, preview, replay]);\n\n  const src = `/coffee/index.html?alert=1&username=${encodeURIComponent(name)}`;\n\n  return (\n    <OverlayRoot>\n      {phase === \"gone\" || phase === \"idle\" ? null : (\n        <div\n          className={cn(\n            \"absolute left-1/2 -translate-x-1/2\",\n            mobile ? \"bottom-[8%] w-[86cqw]\" : \"bottom-[5%] w-[34cqw]\",\n          )}\n        >\n          <iframe\n            key={`${cycle}-${name}`}\n            ref={frame}\n            src={src}\n            title={`${name} walks into the coffee shop`}\n            tabIndex={-1}\n            className={cn(\n              \"pointer-events-none aspect-[5/4] w-full border-0 bg-transparent transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-150\",\n              phase === \"ready\" ? \"opacity-100\" : \"opacity-0\",\n            )}\n          />\n        </div>\n      )}\n    </OverlayRoot>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/stream/overlay-root.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function OverlayRoot({\n  children,\n  className,\n}: {\n  children: ReactNode;\n  className?: string;\n}) {\n  return (\n    <div\n      className={cn(\n        \"@container relative h-full w-full overflow-hidden pointer-events-none\",\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowUpRightIcon, BriefcaseBusinessIcon, CodeIcon, SmartphoneIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -73,12 +72,6 @@ export function WorkWithSection() {
             {WORK_WITH_SOZO.cta.label}
             <ArrowUpRightIcon className="size-4" />
           </BorderGradientLink>
-          <Link
-            href="/services"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            See client services →
-          </Link>
         </div>
       </PanelContent>
     </Panel>

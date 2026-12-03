@@ -329,8 +329,21 @@ const html = `<!DOCTYPE html>
             <span class="entry-meta">Jan 2025 - Jan 2026 · United States</span>
           </div>
           <ul class="bullets">
-            <li>Owned full-stack technical delivery and digital operations for a solar installation company while completing an M.S. in Computer Science: partnered with sales and field operators to replace manual bottlenecks with working software.</li>
-            <li>Designed, built, and launched elevate-solar.com with Next.js and TypeScript — a fast, conversion-focused lead-generation platform integrated with analytics and automated inbound sales routing.</li>
+            <li>Head of Technology and the company's full-stack engineer at the same time: set technical direction and still owned implementation while completing an M.S. in Computer Science.</li>
+            <li>Led digital transformation for sales and field operations — public lead-gen platform, internal tools, and production delivery — replacing manual bottlenecks with working software.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">Full-Stack Engineer</span> · <span class="entry-company">Elevate Solar</span>
+            </div>
+            <span class="entry-meta">Jan 2024 - Jan 2026 · United States</span>
+          </div>
+          <ul class="bullets">
+            <li>Full-stack engineer from 2024 through 2026, including the year before the Head of Technology title — the person who designed and shipped the software.</li>
+            <li>Designed, built, and launched elevate-solar.com with Next.js and TypeScript — a fast, conversion-focused lead-generation platform with analytics and automated inbound sales routing.</li>
             <li>Engineered an internal computer-vision facial recognition application and documented system architecture, process maps, and operational runbooks for non-technical staff.</li>
           </ul>
         </div>

@@ -1,5 +1,9 @@
 import { About } from "@/components/landing/about";
+import { Bookmarks } from "@/components/landing/bookmarks";
 import { Bookshelf } from "@/components/landing/bookshelf";
+import { Certifications } from "@/components/landing/certifications";
+import { Insights } from "@/components/landing/insights";
+import { SponsorsSection } from "@/components/landing/sponsors";
 import { Campfire } from "@/components/landing/campfire";
 import { CoffeeShopScene } from "@/components/landing/coffee-shop-scene";
 import { Experience } from "@/components/landing/experience";
@@ -12,6 +16,7 @@ import { HomeProjectExplorer } from "@/components/landing/home-project-explorer"
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
 import { Services } from "@/components/landing/services";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
+import { ComponentHighlights } from "@/components/landing/component-highlights";
 import { Skills } from "@/components/landing/skills";
 import Social from "@/components/landing/social";
 import { Testimonials } from "@/components/landing/testimonials";
@@ -57,11 +62,12 @@ const staticSections: Record<Exclude<SectionId, "github">, ReactElement> = {
       title={projectsSectionConfig.title}
     />
   ),
-  components: <div />,
-  bookmarks: <div />,
+  components: <ComponentHighlights />,
+  bookmarks: <Bookmarks />,
   bookshelf: <Bookshelf books={getEnabledBooks()} />,
-  certifications: <div />,
-  sponsors: <div />,
+  certifications: <Certifications />,
+  sponsors: <SponsorsSection />,
+  insights: <Insights />,
   experience: <Experience />,
   services: <Services />,
   workflow: <HowIWork />,
@@ -77,7 +83,7 @@ export default function Home() {
   return (
     <>
       <main
-        className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip bg-background pt-8 xl:overflow-x-visible"
+        className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip bg-background pt-0 xl:overflow-x-visible"
       >
         <div id="hero" className="bg-background scroll-mt-20">
           <ProfileBanner />

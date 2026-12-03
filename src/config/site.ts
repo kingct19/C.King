@@ -1,4 +1,9 @@
 import type { ExperienceItemType } from "@/components/work-experience";
+import {
+  BookmarkCheckIcon,
+  Github,
+  Terminal,
+} from "@/components/shared/site-icons";
 import { socialsConfig } from "@/config/socials";
 import type { AboutGreetings, AboutItem, FooterConfig, PortfolioConfig } from "@/config/types";
 
@@ -75,7 +80,7 @@ export const ABOUT_BULLETS = [
   "I work full-stack: React and Next.js on the web, React Native and Flutter on mobile, Node.js and PostgreSQL on the backend.",
   "I founded Sozo Tech Enterprise, where I lead a small dev team and have shipped two products to production: The Sozo CRM and AnglerIQ, an AI-powered mobile fish finder.",
   "I use AI-assisted development workflows — Cursor, LLM integration, and agent tooling — to move faster without sacrificing architecture or code quality.",
-  "Before Sozo, I led technology at Elevate Solar, where I built and launched the company website and an internal facial recognition application.",
+  "Before Sozo, I was Elevate Solar's full-stack engineer (2024–2026) and Head of Technology (2025–2026). I led the technology and built it, including the company website and an internal facial recognition application.",
 ];
 
 export const STACK: { label: string; items: string[] }[] = [
@@ -167,7 +172,7 @@ export const PINNED_PROJECTS: PinnedProject[] = [
     title: "elevate-solar.com",
     period: "2024",
     description:
-      "Marketing and lead-generation website for Elevate Solar — the solar company where I served as Head of Technology.",
+      "Marketing and lead-generation website for Elevate Solar — the solar company where I was Head of Technology and the full-stack engineer.",
     bullets: [
       "Designed and built the public-facing site at www.elevate-solar.com",
       "Supported solar sales and brand presence with a fast, conversion-focused web experience",
@@ -261,13 +266,27 @@ export const EXPERIENCES: ExperienceItemType[] = [
         employmentPeriod: { start: "01.2025", end: "01.2026" },
         employmentType: "Full-time",
         description:
-          "- Owned technology for a solar energy company while completing my M.S. in Computer Science.\n- Designed, built, and launched the company website (elevate-solar.com) to support sales and lead generation.\n- Built an internal facial recognition application using computer vision.\n- Managed the company's software tooling and infrastructure.",
+          "- Head of Technology and the company's full-stack engineer at the same time.\n- Set technical direction for software, tooling, and infrastructure while completing an M.S. in Computer Science.\n- Owned digital transformation across the public site and internal tools.",
+        skills: [
+          "Technical Leadership",
+          "Full-Stack Development",
+          "Next.js",
+          "TypeScript",
+        ],
+        isExpanded: true,
+      },
+      {
+        id: "solar-engineer",
+        title: "Full-Stack Engineer",
+        employmentPeriod: { start: "01.2024", end: "01.2026" },
+        employmentType: "Full-time",
+        description:
+          "- Full-stack engineer from 2024 through 2026, including the year before the Head of Technology title.\n- Designed, built, and launched the company website (elevate-solar.com) to support sales and lead generation.\n- Built an internal facial recognition application using computer vision.\n- Shipped and maintained the site, internal tools, integrations, and hosting.",
         skills: [
           "Full-Stack Development",
           "Next.js",
           "TypeScript",
           "Computer Vision",
-          "Technical Leadership",
         ],
         isExpanded: true,
       },
@@ -511,29 +530,34 @@ export const siteConfig: PortfolioConfig = {
   sectionOrder: [
     "projects",
     "socials",
+    "components",
     "skills",
     "about",
+    "sponsors",
+    "insights",
     "experience",
     "workflow",
-    "github",
     "testimonials",
     "bookshelf",
+    "bookmarks",
+    "certifications",
   ],
   sectionFlags: {
     projects: true,
     socials: true,
-    components: false,
+    components: true,
     skills: true,
     about: true,
+    sponsors: true,
+    insights: true,
     experience: true,
     services: false,
     workflow: true,
     github: true,
     testimonials: true,
     bookshelf: true,
-    bookmarks: false,
-    certifications: false,
-    sponsors: false,
+    bookmarks: true,
+    certifications: true,
     contact: false,
   },
   banner: {
@@ -606,7 +630,43 @@ export const siteConfig: PortfolioConfig = {
   },
   bookmarks: {
     title: "Bookmarks",
-    items: [],
+    items: [
+      {
+        id: "github",
+        url: "https://github.com/kingct19",
+        title: "Chandler King on GitHub",
+        domain: "github.com",
+        icon: Github,
+      },
+      {
+        id: "studio-sozo",
+        url: "https://studiosozo.vercel.app",
+        title: "Studio Sozo",
+        domain: "studiosozo.vercel.app",
+        icon: BookmarkCheckIcon,
+      },
+      {
+        id: "angleriq",
+        url: "https://www.angleriqapp.com",
+        title: "AnglerIQ",
+        domain: "angleriqapp.com",
+        icon: BookmarkCheckIcon,
+      },
+      {
+        id: "sozo-crm",
+        url: "https://www.thesozocrm.com",
+        title: "The Sozo CRM",
+        domain: "thesozocrm.com",
+        icon: Terminal,
+      },
+      {
+        id: "elevate-solar",
+        url: "https://www.elevate-solar.com",
+        title: "Elevate Solar",
+        domain: "elevate-solar.com",
+        icon: BookmarkCheckIcon,
+      },
+    ],
   },
   certifications: {
     title: "Certificates",

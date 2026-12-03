@@ -1,0 +1,32 @@
+{
+  "name": "lower-third",
+  "type": "registry:component",
+  "title": "Lower third",
+  "description": "A name plate that sits on the lower third of the frame.",
+  "author": "Chandler King <https://chandlerking.dev>",
+  "categories": [
+    "stream"
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/stream/lower-third.tsx",
+      "type": "registry:component",
+      "content": "import { OverlayRoot } from \"@/components/stream/overlay-root\";\nimport { STREAM_COPY } from \"@/config/stream-copy\";\nimport type { StreamLayout } from \"@/config/stream-components\";\nimport { cn } from \"@/lib/utils\";\n\nconst DEFAULTS = STREAM_COPY[\"lower-third\"];\n\nexport function LowerThird({\n  layout,\n  eyebrow = DEFAULTS.eyebrow,\n  name = DEFAULTS.name,\n  role = DEFAULTS.role,\n  avatar = DEFAULTS.avatar,\n}: {\n  layout: StreamLayout;\n  preview?: boolean;\n  eyebrow?: string;\n  name?: string;\n  role?: string;\n  avatar?: string;\n}) {\n  const mobile = layout === \"mobile\";\n\n  return (\n    <OverlayRoot>\n      <div\n        className={cn(\n          \"absolute flex items-center rounded-[1.2cqw] border border-dashed border-white/70 bg-background/95 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.85)]\",\n          mobile\n            ? \"inset-x-[6cqw] bottom-[8cqw] gap-[3cqw] px-[4cqw] py-[3cqw]\"\n            : \"bottom-[7cqw] left-[4.5cqw] gap-[1.6cqw] px-[1.8cqw] py-[1.3cqw]\",\n        )}\n      >\n        <span\n          className={cn(\n            \"shrink-0 overflow-hidden rounded-[0.8cqw] border border-dashed border-primary/40 bg-muted\",\n            mobile ? \"size-[12cqw]\" : \"size-[5.4cqw]\",\n          )}\n        >\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img\n            src={avatar}\n            alt=\"\"\n            className=\"size-full object-cover\"\n          />\n        </span>\n        <div className=\"min-w-0\">\n          <p\n            className={cn(\n              \"font-mono uppercase tracking-[0.22em] text-primary\",\n              mobile ? \"text-[2.6cqw]\" : \"text-[1.15cqw]\",\n            )}\n          >\n            {eyebrow}\n          </p>\n          <p\n            className={cn(\n              \"truncate font-medium tracking-tight text-foreground\",\n              mobile ? \"text-[5.2cqw]\" : \"text-[2.2cqw]\",\n            )}\n          >\n            {name}\n          </p>\n          <p\n            className={cn(\n              \"truncate text-muted-foreground\",\n              mobile ? \"text-[3cqw]\" : \"text-[1.25cqw]\",\n            )}\n          >\n            {role}\n          </p>\n        </div>\n      </div>\n    </OverlayRoot>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/stream/overlay-root.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function OverlayRoot({\n  children,\n  className,\n}: {\n  children: ReactNode;\n  className?: string;\n}) {\n  return (\n    <div\n      className={cn(\n        \"@container relative h-full w-full overflow-hidden pointer-events-none\",\n        className,\n      )}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ]
+}

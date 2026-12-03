@@ -76,13 +76,6 @@ export function SiteCommandPalette({
             onSelect: go("/projects"),
           },
           {
-            id: "go-services",
-            label: "Services & Sozo Tech",
-            icon: <HeartHandshake className="size-4" />,
-            keywords: ["services", "sozo", "pricing", "mvp", "agency"],
-            onSelect: go("/services"),
-          },
-          {
             id: "go-resume",
             label: "Resume / CV",
             icon: <Terminal className="size-4" />,
