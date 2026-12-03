@@ -58,15 +58,24 @@ export async function getInsights(): Promise<InsightReport | null> {
       section: "summary",
     }).toString();
 
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
-      cache: "force-cache",
-      next: { revalidate: 900 },
-      signal: AbortSignal.timeout(5000),
-    });
+    let response: Response | null = null;
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      response = await fetch(url, {
+        headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (response.status !== 429 && response.status < 500) break;
+      if (attempt === 3) break;
+      const retryAfter = Number(response.headers.get("retry-after"));
+      const delay = Number.isFinite(retryAfter)
+        ? Math.min(Math.max(retryAfter, 0) * 1000, 5000)
+        : 750 * 2 ** attempt;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
 
-    if (!response.ok) {
-      console.error("Insights request failed:", response.status);
+    if (!response || !response.ok) {
+      console.error("Insights request failed:", response?.status ?? "no response");
       return null;
     }
 

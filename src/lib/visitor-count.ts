@@ -1,57 +1,97 @@
 import "server-only";
 
+import { unstable_cache } from "next/cache";
+
 /* Lifetime visitors from Talvess. The key is website-scoped and server-only.
-   Talvess caches matching reports for 900 seconds, so this uses the same window. */
+   A successful count is cached for 900 seconds. Rate limits are retried and
+   are not cached, so a busy static build does not freeze the footer at empty. */
 
 const TALVESS_STATS_KEY = process.env.TALVESS_STATS_KEY;
 const TALVESS_ORIGIN = process.env.TALVESS_ORIGIN ?? "https://talvess.app";
 
-export async function getVisitorCount(): Promise<number | null> {
-  if (!TALVESS_STATS_KEY) return null;
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    const origin = TALVESS_ORIGIN.replace(/\/+$/, "");
+function readCount(payload: unknown): number | null {
+  const data =
+    typeof payload === "object" && payload !== null && "data" in payload
+      ? payload.data
+      : null;
+  const count =
+    typeof data === "object" && data !== null && "count" in data
+      ? data.count
+      : null;
+  if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
+    return null;
+  }
+  return count;
+}
 
-    const response = await fetch(
-      `${origin}/api/v1/stats/visitors?period=lifetime`,
-      {
-        next: { revalidate: 900 },
+async function readLifetimeVisitors(): Promise<number> {
+  if (!TALVESS_STATS_KEY) {
+    throw new Error("Visitor count is not configured");
+  }
+
+  const origin = TALVESS_ORIGIN.replace(/\/+$/, "");
+  const url = `${origin}/api/v1/stats/visitors?period=lifetime`;
+  let failure = "Visitor count request failed";
+
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        cache: "no-store",
         headers: {
           Authorization: `Bearer ${TALVESS_STATS_KEY}`,
           Accept: "application/json",
         },
-        signal: controller.signal,
-      },
-    ).finally(() => clearTimeout(timeout));
+        signal: AbortSignal.timeout(8000),
+      });
 
-    if (!response.ok) {
-      console.error("Visitor count request failed:", response.status);
-      return null;
+      if (response.status === 429 || response.status >= 500) {
+        failure = `Visitor count request failed: ${response.status}`;
+        if (attempt < 3) {
+          const retryAfter = Number(response.headers.get("retry-after"));
+          const delay = Number.isFinite(retryAfter)
+            ? Math.min(Math.max(retryAfter, 0) * 1000, 5000)
+            : 750 * 2 ** attempt;
+          await wait(delay);
+          continue;
+        }
+        break;
+      }
+
+      if (!response.ok) {
+        failure = `Visitor count request failed: ${response.status}`;
+        break;
+      }
+
+      const count = readCount(await response.json());
+      if (count === null) throw new Error("Visitor count is invalid");
+      return count;
+    } catch (error) {
+      failure = error instanceof Error ? error.message : "Visitor count request failed";
+      if (attempt === 3 || failure.includes("invalid") || failure.includes("not configured")) {
+        break;
+      }
+      await wait(750 * 2 ** attempt);
     }
+  }
 
-    const payload: unknown = await response.json();
-    const data =
-      typeof payload === "object" && payload !== null && "data" in payload
-        ? payload.data
-        : null;
-    const count =
-      typeof data === "object" && data !== null && "count" in data
-        ? data.count
-        : null;
+  console.error(failure);
+  throw new Error(failure);
+}
 
-    if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
-      console.error("Visitor count is invalid");
-      return null;
-    }
+const loadVisitorCount = unstable_cache(
+  readLifetimeVisitors,
+  ["talvess-lifetime-visitors"],
+  { revalidate: 900 },
+);
 
-    return count;
-  } catch (error) {
-    console.error(
-      "Visitor count request failed:",
-      error instanceof Error ? error.name : "Unknown error",
-    );
+export async function getVisitorCount(): Promise<number | null> {
+  try {
+    return await loadVisitorCount();
+  } catch {
     return null;
   }
 }
