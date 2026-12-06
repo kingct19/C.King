@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Plus } from "@/components/shared/site-icons";
-import { getComponentIcon, getStickerIcon } from "@/components/showcase/trazo-component-icon";
+import { getComponentIcon } from "@/components/showcase/trazo-component-icon";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { navigationConfig, navigationItems } from "@/config/navigation";
 import type { SiteNavigationItem } from "@/config/types";
@@ -20,16 +21,42 @@ export function isNavigationItemActive(item: SiteNavigationItem, pathname: strin
   return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
 }
 
-const routeStickerIds: Record<string, string> = {
-  components: "crayon-box",
-  sponsor: "double-hearts",
-};
+function portfolioNavIcon(name: "nav-components" | "nav-sponsor") {
+  return function PortfolioNavIcon({
+    size = 23.4,
+    className,
+  }: {
+    size?: number | string;
+    className?: string;
+  }) {
+    const px = typeof size === "number" ? size : 23.4;
+    return (
+      <span className={className}>
+        <Image
+          src={`/images/portfolio-stickers/${name}.svg`}
+          alt=""
+          width={Math.round(px)}
+          height={Math.round(px)}
+          draggable={false}
+          unoptimized
+          className="block size-full"
+        />
+      </span>
+    );
+  };
+}
+
+const routeIcons = {
+  components: portfolioNavIcon("nav-components"),
+  sponsor: portfolioNavIcon("nav-sponsor"),
+} as const;
 
 export const siteNavigationItems = navigationItems.map((item) => ({
   ...item,
-  Icon: routeStickerIds[item.id]
-    ? getStickerIcon(routeStickerIds[item.id])
-    : getComponentIcon(item.icon),
+  Icon:
+    item.id === "components" || item.id === "sponsor"
+      ? routeIcons[item.id]
+      : getComponentIcon(item.icon),
 }));
 
 export function SiteNavigationMenu() {

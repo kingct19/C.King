@@ -4,6 +4,7 @@ import {
   Github,
   Terminal,
 } from "@/components/shared/site-icons";
+import { SoloLearnIcon } from "@/components/shared/sololearn-icon";
 import { socialsConfig } from "@/config/socials";
 import type { AboutGreetings, AboutItem, FooterConfig, PortfolioConfig } from "@/config/types";
 
@@ -670,6 +671,15 @@ export const siteConfig: PortfolioConfig = {
   },
   certifications: {
     title: "Certificates",
-    items: [],
+    items: [
+      {
+        id: "introduction-to-sql",
+        url: "https://www.sololearn.com/certificates/CC-AAOXSJYP",
+        title: "Introduction to SQL",
+        domain: "sololearn.com",
+        date: "2026",
+        icon: SoloLearnIcon,
+      },
+    ],
   },
 };

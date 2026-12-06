@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { revealOnMount } from "@/lib/motion";
 import styles from "./site-header.module.css";
 
 export function SiteHeader() {
@@ -17,10 +16,9 @@ export function SiteHeader() {
 
   return (
     <header className="pointer-events-none sticky top-3 z-40 mx-auto -mb-11 flex h-11 w-full max-w-[var(--frame-max-w)] items-center justify-between gap-4 px-6 sm:top-4">
-      <motion.nav
-        {...revealOnMount({ y: -10 })}
+      <nav
         aria-label={navigationConfig.label}
-        className="pointer-events-auto flex items-center gap-2"
+        className={cn(styles.headerReveal, "no-js-visible pointer-events-auto flex items-center gap-2")}
       >
         <Link
           href="/"
@@ -29,15 +27,18 @@ export function SiteHeader() {
           onClick={() => {
             window.scrollTo({ top: 0, behavior: pathname === "/" ? "smooth" : "instant" });
           }}
-          className="flex size-11 shrink-0 items-center justify-center rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className={cn(
+            "flex size-11 shrink-0 items-center justify-center rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            styles.homeLink,
+          )}
         >
           <motion.span
-            className={styles.utilityFace}
+            className={styles.logoStage}
             initial={false}
             animate="rest"
             whileHover={reduceMotion ? undefined : "hover"}
           >
-            <Logo size={20.736} />
+            <Logo size={28} />
           </motion.span>
         </Link>
 
@@ -75,13 +76,13 @@ export function SiteHeader() {
               >
                 <span className={styles.label}>{item.label}</span>
                 <span aria-hidden="true" className={styles.tile}>
-                  <item.Icon className="text-foreground" />
+                  <item.Icon size={23.4} className="text-foreground" />
                 </span>
               </Link>
             );
           })}
         </div>
-      </motion.nav>
+      </nav>
       <HeaderActions />
     </header>
   );

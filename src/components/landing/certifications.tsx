@@ -64,7 +64,7 @@ export function Certifications() {
   // `sectionOrder`. Setting it again here produced a duplicate id: invalid HTML,
   // and the anchor resolved unpredictably.
   return (
-    <section className="cv-auto border-t border-dashed pt-8">
+    <section className="cv-auto border-y border-dashed pt-8 pb-6">
       <h2 className="no-js-visible section-heading mb-3">{title}</h2>
 
       <ExpandableGrid
