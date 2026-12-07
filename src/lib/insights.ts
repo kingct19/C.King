@@ -2,6 +2,7 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { insightsConfig } from "@/config/insights";
+import { talvessStatsGet, talvessStatsUrl } from "@/lib/talvess-stats";
 import type {
   InsightPoint,
   InsightReport,
@@ -37,29 +38,8 @@ function readSummary(value: unknown): InsightSummary | null {
   };
 }
 
-const INSIGHTS_TIMEOUT_MS = 12_000;
-const RATE_LIMIT_HEADERS = [
-  "retry-after",
-  "x-ratelimit-limit",
-  "x-ratelimit-remaining",
-  "x-ratelimit-reset",
-  "ratelimit-limit",
-  "ratelimit-remaining",
-  "ratelimit-reset",
-] as const;
-
 function regionLabel() {
   return process.env.VERCEL_REGION ?? "local";
-}
-
-export type PatchedFetch = typeof fetch & { _nextOriginalFetch?: typeof fetch };
-
-function insightsFetch(url: URL, init: RequestInit) {
-  // Next's patched fetch ignores this abort and keeps the render open, so a
-  // finished Talvess response was discarded as TimeoutError.
-  const patched = fetch as PatchedFetch;
-  const request = patched._nextOriginalFetch ?? fetch;
-  return request(url, init);
 }
 
 export function logInsightsFailure(message: string) {
@@ -72,110 +52,63 @@ export function logInsightsFailure(message: string) {
   console.warn(message);
 }
 
-async function readFailureDetail(response: Response): Promise<string> {
-  const headers = RATE_LIMIT_HEADERS.flatMap((name) => {
-    const value = response.headers.get(name);
-    return value ? [`${name}=${value}`] : [];
-  });
-  let body = "";
-  try {
-    body = (await response.text())
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 300)
-      .replace(/tv_[A-Za-z0-9_-]+/g, "[redacted]");
-  } catch {
-    body = "";
-  }
-  return [...headers, body].filter(Boolean).join(" ");
-}
-
 async function readInsights(
   startDate: string,
   endDate: string,
   dates: string[],
 ): Promise<InsightReport> {
-  const key = process.env.TALVESS_STATS_KEY;
-  if (!key) throw new Error("Insights are not configured");
+  if (!process.env.TALVESS_STATS_KEY) throw new Error("Insights are not configured");
 
-  const origin = process.env.TALVESS_ORIGIN ?? "https://talvess.app";
-  const url = new URL("/api/v1/stats/traffic", origin);
-  url.search = new URLSearchParams({
+  const url = talvessStatsUrl("/api/v1/stats/traffic", {
     startDate,
     endDate,
     interval: "daily",
     section: "summary",
-  }).toString();
-
-  const controller = new AbortController();
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  const timedOut = new Promise<never>((_, reject) => {
-    timeout = setTimeout(() => {
-      controller.abort();
-      reject(new Error("TimeoutError"));
-    }, INSIGHTS_TIMEOUT_MS);
   });
+  const response = await talvessStatsGet(url);
 
-  try {
-    const response = await Promise.race([
-      insightsFetch(url, {
-        headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
-        cache: "no-store",
-        signal: controller.signal,
-      }),
-      timedOut,
-    ]);
-
-    if (!response.ok) {
-      const detail = await readFailureDetail(response);
-      throw new Error(`${response.status}${detail ? ` ${detail}` : ""}`);
-    }
-
-    const payload: unknown = await Promise.race([response.json(), timedOut]);
-    const data = isRecord(payload) ? payload.data : null;
-    const series = isRecord(data) ? data.series : null;
-    const summary = isRecord(data) ? readSummary(data.summary) : null;
-    const previous =
-      isRecord(data) && isRecord(data.previous)
-        ? readSummary(data.previous.summary)
-        : null;
-    if (!summary || !previous) {
-      const keys = isRecord(data) ? Object.keys(data).join(",") : typeof data;
-      throw new Error(
-        `Insights report contains invalid current or previous totals (${keys})`,
-      );
-    }
-    if (!Array.isArray(series) || series.length !== dates.length) {
-      throw new Error(
-        `Insights report must contain ${insightsConfig.days} daily points, received ${Array.isArray(series) ? series.length : typeof series}`,
-      );
-    }
-
-    const points: InsightPoint[] = [];
-    for (const [index, point] of series.entries()) {
-      if (
-        !isRecord(point) ||
-        point.date !== dates[index] ||
-        !isCount(point.visitors) ||
-        !isCount(point.pageviews)
-      ) {
-        throw new Error(
-          `Insights report contains an invalid daily point at ${index}: date=${isRecord(point) ? String(point.date) : typeof point}, expected ${dates[index]}`,
-        );
-      }
-      points.push({
-        date: point.date,
-        visitors: point.visitors,
-        pageviews: point.pageviews,
-      });
-    }
-    console.info(
-      `Insights loaded: visitors=${summary.visitors} sessions=${summary.sessions} pageviews=${summary.pageviews} avg=${summary.averageEngagedSeconds ?? "none"} points=${points.length} ${dates[0]}..${dates.at(-1)} region=${regionLabel()}`,
+  const payload: unknown = await response.json();
+  const data = isRecord(payload) ? payload.data : null;
+  const series = isRecord(data) ? data.series : null;
+  const summary = isRecord(data) ? readSummary(data.summary) : null;
+  const previous =
+    isRecord(data) && isRecord(data.previous)
+      ? readSummary(data.previous.summary)
+      : null;
+  if (!summary || !previous) {
+    const keys = isRecord(data) ? Object.keys(data).join(",") : typeof data;
+    throw new Error(
+      `Insights report contains invalid current or previous totals (${keys})`,
     );
-    return { points, summary, previous };
-  } finally {
-    clearTimeout(timeout);
   }
+  if (!Array.isArray(series) || series.length !== dates.length) {
+    throw new Error(
+      `Insights report must contain ${insightsConfig.days} daily points, received ${Array.isArray(series) ? series.length : typeof series}`,
+    );
+  }
+
+  const points: InsightPoint[] = [];
+  for (const [index, point] of series.entries()) {
+    if (
+      !isRecord(point) ||
+      point.date !== dates[index] ||
+      !isCount(point.visitors) ||
+      !isCount(point.pageviews)
+    ) {
+      throw new Error(
+        `Insights report contains an invalid daily point at ${index}: date=${isRecord(point) ? String(point.date) : typeof point}, expected ${dates[index]}`,
+      );
+    }
+    points.push({
+      date: point.date,
+      visitors: point.visitors,
+      pageviews: point.pageviews,
+    });
+  }
+  console.info(
+    `Insights loaded: visitors=${summary.visitors} sessions=${summary.sessions} pageviews=${summary.pageviews} avg=${summary.averageEngagedSeconds ?? "none"} points=${points.length} ${dates[0]}..${dates.at(-1)} region=${regionLabel()}`,
+  );
+  return { points, summary, previous };
 }
 
 const loadInsights = unstable_cache(readInsights, ["talvess-insights"], {

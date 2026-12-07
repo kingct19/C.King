@@ -100,9 +100,9 @@ export default function RootLayout({
     >
       <body className={`${geistMono.variable} antialiased`}>
         <Script
-          src="https://talvess.app/script.js"
+          src="https://talvess.vercel.app/script.js"
           data-website-id="9fa93aa6-33ef-4b4b-b48d-5e7cae49251c"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <noscript>
           <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }`}</style>
