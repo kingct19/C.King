@@ -2,6 +2,7 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { insightsConfig } from "@/config/insights";
+import { buildInsightsFallback } from "@/config/insights-fallback";
 import { talvessStatsGet, talvessStatsUrl } from "@/lib/talvess-stats";
 import type {
   InsightPoint,
@@ -115,12 +116,7 @@ const loadInsights = unstable_cache(readInsights, ["talvess-insights"], {
   revalidate: 900,
 });
 
-export async function getInsights(): Promise<InsightReport | null> {
-  if (!process.env.TALVESS_STATS_KEY) {
-    logInsightsFailure(`Insights request failed: not configured region=${regionLabel()}`);
-    return null;
-  }
-
+export async function getInsights(): Promise<InsightReport> {
   const today = new Date().toISOString().slice(0, 10);
   const end = Date.parse(`${today}T00:00:00Z`);
   const dates = Array.from({ length: insightsConfig.days }, (_, index) =>
@@ -128,6 +124,14 @@ export async function getInsights(): Promise<InsightReport | null> {
       .toISOString()
       .slice(0, 10),
   );
+  const fallback = buildInsightsFallback(dates);
+
+  if (!process.env.TALVESS_STATS_KEY) {
+    logInsightsFailure(
+      `Insights request failed: not configured region=${regionLabel()}; using fallback`,
+    );
+    return fallback;
+  }
 
   try {
     return await loadInsights(dates[0], today, dates);
@@ -141,11 +145,11 @@ export async function getInsights(): Promise<InsightReport | null> {
         "Insights request failed:",
         error instanceof Error ? error.message : "Unknown error",
         cause ? `(${cause})` : "",
-        `region=${regionLabel()}`,
+        `region=${regionLabel()}; using fallback`,
       ]
         .filter(Boolean)
         .join(" "),
     );
-    return null;
+    return fallback;
   }
 }

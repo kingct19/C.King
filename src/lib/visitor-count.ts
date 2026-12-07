@@ -1,6 +1,7 @@
 import "server-only";
 
 import { unstable_cache } from "next/cache";
+import { visitorCountConfig } from "@/config/visitor-count";
 import { talvessStatsGet, talvessStatsUrl } from "@/lib/talvess-stats";
 
 function readCount(payload: unknown): number | null {
@@ -33,8 +34,9 @@ const loadVisitorCount = unstable_cache(
   { revalidate: 900 },
 );
 
-export async function getVisitorCount(): Promise<number | null> {
-  if (!process.env.TALVESS_STATS_KEY) return null;
+export async function getVisitorCount(): Promise<number> {
+  const { baseline } = visitorCountConfig;
+  if (!process.env.TALVESS_STATS_KEY) return baseline;
 
   try {
     return await loadVisitorCount();
@@ -43,6 +45,6 @@ export async function getVisitorCount(): Promise<number | null> {
       "Visitor count request failed:",
       error instanceof Error ? error.message : "Unknown error",
     );
-    return null;
+    return baseline;
   }
 }
