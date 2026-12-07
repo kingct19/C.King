@@ -680,6 +680,14 @@ export const siteConfig: PortfolioConfig = {
         date: "2026",
         icon: SoloLearnIcon,
       },
+      {
+        id: "sql-intermediate",
+        url: "https://www.sololearn.com/certificates/CC-LSQSUFZG",
+        title: "SQL Intermediate",
+        domain: "sololearn.com",
+        date: "2026",
+        icon: SoloLearnIcon,
+      },
     ],
   },
 };

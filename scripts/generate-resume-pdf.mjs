@@ -68,7 +68,7 @@ const html = `<!DOCTYPE html>
 
     /* Header */
     .header {
-      padding: 7px 14px 6px;
+      padding: 5px 14px 4px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -147,7 +147,7 @@ const html = `<!DOCTYPE html>
     }
 
     .section-body {
-      padding: 5px 14px 5.5px;
+      padding: 3px 14px 3px;
     }
 
     .summary-text {
@@ -158,7 +158,7 @@ const html = `<!DOCTYPE html>
 
     /* Experience & Education Items */
     .entry {
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .entry:last-child {
@@ -192,15 +192,15 @@ const html = `<!DOCTYPE html>
     }
 
     ul.bullets {
-      margin-top: 1.5px;
+      margin-top: 1px;
       padding-left: 12px;
       color: #27272a;
     }
 
     ul.bullets li {
-      margin-bottom: 1px;
+      margin-bottom: 0.5px;
       font-size: 8pt;
-      line-height: 1.25;
+      line-height: 1.22;
     }
 
     ul.bullets li:last-child {
@@ -209,8 +209,8 @@ const html = `<!DOCTYPE html>
 
     /* Projects */
     .project-entry {
-      margin-bottom: 4px;
-      padding-bottom: 3.5px;
+      margin-bottom: 2.5px;
+      padding-bottom: 2px;
       border-bottom: 1px dashed #e4e4e7;
     }
 
@@ -235,7 +235,7 @@ const html = `<!DOCTYPE html>
       display: flex;
       align-items: baseline;
       gap: 10px;
-      padding: 2.2px 14px;
+      padding: 1.4px 14px;
       border-bottom: 1px dashed #e4e4e7;
     }
 
@@ -429,6 +429,35 @@ const html = `<!DOCTYPE html>
           <ul class="bullets">
             <li>NCAA Division I Men's Track &amp; Field Student-Athlete (Sprints &amp; Jumps); Southland Conference Spring Commissioner's Academic Honor Roll; built the ETAMU All-in-One cross-platform Flutter campus app (91+ commits).</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section>
+      <h2 class="section-heading">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="9" r="5" fill="#fef3c7" />
+          <path d="M8.5 13.2 7 21l5-2.2L17 21l-1.5-7.8" />
+        </svg>
+        Certificates
+      </h2>
+      <div class="section-body">
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title"><a href="https://www.sololearn.com/certificates/CC-LSQSUFZG">SQL Intermediate</a></span> · <span class="entry-company">SoloLearn</span>
+            </div>
+            <span class="entry-meta">Dec 2026</span>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title"><a href="https://www.sololearn.com/certificates/CC-AAOXSJYP">Introduction to SQL</a></span> · <span class="entry-company">SoloLearn</span>
+            </div>
+            <span class="entry-meta">Dec 2026</span>
+          </div>
         </div>
       </div>
     </section>

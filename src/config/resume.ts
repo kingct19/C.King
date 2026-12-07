@@ -100,6 +100,23 @@ export const RESUME_EDUCATION = [
   },
 ] as const;
 
+export const RESUME_CERTIFICATIONS = [
+  {
+    id: "sql-intermediate",
+    title: "SQL Intermediate",
+    issuer: "SoloLearn",
+    date: "Dec 2026",
+    url: "https://www.sololearn.com/certificates/CC-LSQSUFZG",
+  },
+  {
+    id: "introduction-to-sql",
+    title: "Introduction to SQL",
+    issuer: "SoloLearn",
+    date: "Dec 2026",
+    url: "https://www.sololearn.com/certificates/CC-AAOXSJYP",
+  },
+] as const;
+
 export const RESUME_PROJECTS = [
   {
     name: "AnglerIQ",

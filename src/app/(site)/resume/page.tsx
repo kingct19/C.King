@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Footer } from "@/components/landing/footer";
 import { SideNote } from "@/components/shared/side-note";
+import { SoloLearnIcon } from "@/components/shared/sololearn-icon";
 import {
   BriefcaseCutoutIcon,
   FishCutoutIcon,
@@ -16,6 +17,7 @@ import {
   TrophyAthleteCutoutIcon,
 } from "@/components/showcase/component-icons";
 import {
+  RESUME_CERTIFICATIONS,
   RESUME_EDUCATION,
   RESUME_EXPERIENCE,
   RESUME_HEADLINE,
@@ -250,6 +252,49 @@ export default function ResumePage() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        {/* Certificates */}
+        <section className="relative border-t border-dashed pt-6 print:border-t print:pt-3">
+          <h2 className="section-heading mb-4 print:border-0 print:bg-transparent print:px-0 print:py-1 print:text-sm print:uppercase">
+            Certificates
+          </h2>
+          <div className="space-y-3 px-6 print:space-y-1 print:px-0">
+            {RESUME_CERTIFICATIONS.map((item) => (
+              <article
+                key={item.id}
+                className="group border border-dashed bg-background/50 p-4 print:break-inside-avoid print:border-0 print:p-0"
+              >
+                <div className="flex items-start gap-3">
+                  <SoloLearnIcon
+                    size={28}
+                    className="mt-0.5 shrink-0 print:hidden"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-base font-semibold print:text-xs">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-primary"
+                        >
+                          {item.title}
+                          <ArrowUpRightIcon className="size-3 print:hidden" />
+                        </a>
+                      </h3>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {item.date}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+                      {item.issuer}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
