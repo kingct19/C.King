@@ -4,12 +4,13 @@ import { InsightsChart } from "@/components/landing/insights-chart";
 import { InsightsSummary } from "@/components/landing/insights-summary";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { insightsConfig } from "@/config/insights";
-import { getInsights } from "@/lib/insights";
+import { getInsights, logInsightsFailure } from "@/lib/insights";
 
 async function InsightsContent() {
   const report = await getInsights();
 
   if (!report) {
+    logInsightsFailure("Insights section: unavailable");
     return (
       <p
         role="status"
@@ -19,6 +20,10 @@ async function InsightsContent() {
       </p>
     );
   }
+
+  console.info(
+    `Insights section: visitors=${report.summary.visitors} sessions=${report.summary.sessions} pageviews=${report.summary.pageviews} points=${report.points.length}`,
+  );
 
   return (
     <>
