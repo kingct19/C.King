@@ -165,6 +165,17 @@ const html = `<!DOCTYPE html>
       margin-bottom: 0;
     }
 
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 18px;
+      row-gap: 1px;
+    }
+
+    .cert-grid .entry {
+      margin-bottom: 0;
+    }
+
     .entry-header {
       display: flex;
       align-items: baseline;
@@ -442,7 +453,23 @@ const html = `<!DOCTYPE html>
         </svg>
         Certificates
       </h2>
-      <div class="section-body">
+      <div class="section-body cert-grid">
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title"><a href="https://www.sololearn.com/certificates/CC-QI4RJ6J6">Ethical AI Foundations</a></span> · <span class="entry-company">SoloLearn</span>
+            </div>
+            <span class="entry-meta">Dec 2026</span>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title"><a href="https://www.sololearn.com/certificates/CC-CTVRLKQE">Prompt Engineering</a></span> · <span class="entry-company">SoloLearn</span>
+            </div>
+            <span class="entry-meta">Dec 2026</span>
+          </div>
+        </div>
         <div class="entry">
           <div class="entry-header">
             <div>

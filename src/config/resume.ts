@@ -102,6 +102,20 @@ export const RESUME_EDUCATION = [
 
 export const RESUME_CERTIFICATIONS = [
   {
+    id: "ethical-ai-foundations",
+    title: "Ethical AI Foundations",
+    issuer: "SoloLearn",
+    date: "Dec 2026",
+    url: "https://www.sololearn.com/certificates/CC-QI4RJ6J6",
+  },
+  {
+    id: "prompt-engineering",
+    title: "Prompt Engineering",
+    issuer: "SoloLearn",
+    date: "Dec 2026",
+    url: "https://www.sololearn.com/certificates/CC-CTVRLKQE",
+  },
+  {
     id: "sql-intermediate",
     title: "SQL Intermediate",
     issuer: "SoloLearn",

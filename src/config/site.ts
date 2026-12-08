@@ -688,6 +688,22 @@ export const siteConfig: PortfolioConfig = {
         date: "2026",
         icon: SoloLearnIcon,
       },
+      {
+        id: "prompt-engineering",
+        url: "https://www.sololearn.com/certificates/CC-CTVRLKQE",
+        title: "Prompt Engineering",
+        domain: "sololearn.com",
+        date: "2026",
+        icon: SoloLearnIcon,
+      },
+      {
+        id: "ethical-ai-foundations",
+        url: "https://www.sololearn.com/certificates/CC-QI4RJ6J6",
+        title: "Ethical AI Foundations",
+        domain: "sololearn.com",
+        date: "2026",
+        icon: SoloLearnIcon,
+      },
     ],
   },
 };
