@@ -17,9 +17,10 @@ import {
   RolodexIcon,
   RoofingHouseCutoutIcon,
   SolarSunCutoutIcon,
+  TaxReturnCutoutIcon,
   WavesJetSkiCutoutIcon,
 } from "@/components/showcase/component-icons";
-import { PROJECT_PAGES } from "@/config/project-pages";
+import { getProjectPagesByDate } from "@/config/project-pages";
 import { projectsConfig } from "@/config/projects";
 import { CALENDLY_URL, SITE } from "@/config/site";
 
@@ -36,14 +37,19 @@ export const metadata: Metadata = {
   },
 };
 
+const projectPages = getProjectPagesByDate(
+  new Map(projectsConfig.map((project) => [project.id, project.createdAt])),
+);
+
 const explorerProjects: ProjectExplorerItem[] = projectsConfig.map((project) => ({
   id: project.id,
   title: project.title,
   year: project.year,
   description: project.description,
   category: project.category,
-  status: project.status,
-  href: project.href,
+    status: project.status,
+    createdAt: project.createdAt,
+    href: project.href,
   liveUrl: project.liveUrl,
   githubUrl: project.githubUrl,
   image: project.image,
@@ -58,6 +64,7 @@ const projectIconMap: Record<
 > = {
   angleriq: FishCutoutIcon,
   "studio-sozo": KeyOwnershipCutoutIcon,
+  taxhelping2day: TaxReturnCutoutIcon,
   "the-sozo-crm": RolodexIcon,
   "raymond-hardin-roofing": RoofingHouseCutoutIcon,
   "home-ranger": HvacHomeCutoutIcon,
@@ -101,7 +108,7 @@ export default function ProjectsIndexPage() {
           <SideNote side="right">{"Deep dives &\narchitecture"}</SideNote>
           <h2 className="section-heading mb-4">Case Studies</h2>
           <div className="grid gap-4 px-6 sm:grid-cols-2">
-            {PROJECT_PAGES.map((project) => {
+            {projectPages.map((project) => {
               const Icon = projectIconMap[project.slug] ?? ProjectExplorerIcon;
               return (
                 <Link

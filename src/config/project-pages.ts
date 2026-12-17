@@ -78,6 +78,35 @@ export const PROJECT_PAGES: ProjectPage[] = [
     ],
   },
   {
+    slug: "taxhelping2day",
+    title: "TaxHelping2Day",
+    period: "2026",
+    summary:
+      "Public site and private client portal for Laura Wallace, EA — a Hamilton, Texas practice preparing returns and keeping books for individuals, businesses, and non-profits.",
+    href: "https://www.taxhelping2day.com",
+    previewImage: "/images/projects/taxhelping2day.webp",
+    tags: ["Next.js", "TypeScript", "Supabase", "Clerk", "Stripe"],
+    heading: "TaxHelping2Day",
+    subheading:
+      "A practice website and a client portal where records, signatures, and messages stay in a folder only the client and the firm can open.",
+    features: [
+      {
+        icon: "globe",
+        title: "Practice Site for an Enrolled Agent",
+        description:
+          "Hamilton office site for personal returns, business books, and non-profit filings, with service pages across eleven states and a written scope before any preparation begins.",
+        image: "/images/projects/taxhelping2day.webp",
+      },
+      {
+        icon: "shield",
+        title: "Private Client Portal",
+        description:
+          "Clients sign in for their profile, engagement letter, documents, messages, and e-file signatures. The firm desk behind the portal tracks returns, tasks, and billing.",
+        image: "/images/projects/taxhelping2day.webp",
+      },
+    ],
+  },
+  {
     slug: "the-sozo-crm",
     title: "The Sozo CRM",
     period: "2025",
@@ -287,6 +316,17 @@ export function getProjectPage(slug: string): ProjectPage | undefined {
   return PROJECT_PAGES.find((project) => project.slug === slug);
 }
 
+export function getProjectPagesByDate(
+  createdAtBySlug: ReadonlyMap<string, string>,
+): ProjectPage[] {
+  return [...PROJECT_PAGES].sort((a, b) => {
+    const aDate = createdAtBySlug.get(a.slug) ?? "";
+    const bDate = createdAtBySlug.get(b.slug) ?? "";
+    if (aDate !== bDate) return aDate < bDate ? 1 : -1;
+    return 0;
+  });
+}
+
 export function getAllProjectSlugs(): string[] {
   return PROJECT_PAGES.map((project) => project.slug);
 }
@@ -294,6 +334,7 @@ export function getAllProjectSlugs(): string[] {
 export const PROJECT_TITLE_TO_SLUG: Record<string, string> = {
   AnglerIQ: "angleriq",
   "Studio Sozo": "studio-sozo",
+  TaxHelping2Day: "taxhelping2day",
   "The Sozo CRM": "the-sozo-crm",
   "Raymond Hardin Roofing": "raymond-hardin-roofing",
   "Home Ranger Services": "home-ranger",

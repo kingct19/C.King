@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import {
   getAllProjectSlugs,
   getProjectPage,
-  PROJECT_PAGES,
+  getProjectPagesByDate,
 } from "@/config/project-pages";
 import { projectsConfig } from "@/config/projects";
 import { CALENDLY_URL } from "@/config/site";
@@ -48,9 +48,12 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = getProjectPage(slug);
   if (!project) notFound();
 
-  const index = PROJECT_PAGES.findIndex((item) => item.slug === project.slug);
-  const prev = index > 0 ? PROJECT_PAGES[index - 1] : undefined;
-  const next = index < PROJECT_PAGES.length - 1 ? PROJECT_PAGES[index + 1] : undefined;
+  const orderedPages = getProjectPagesByDate(
+    new Map(projectsConfig.map((item) => [item.id, item.createdAt])),
+  );
+  const index = orderedPages.findIndex((item) => item.slug === project.slug);
+  const prev = index > 0 ? orderedPages[index - 1] : undefined;
+  const next = index < orderedPages.length - 1 ? orderedPages[index + 1] : undefined;
   const explorerMatch = projectsConfig.find((item) => item.id === project.slug);
   const coverImage = explorerMatch?.image ?? "/rixel.png";
 

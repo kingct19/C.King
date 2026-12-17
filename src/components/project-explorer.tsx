@@ -1,5 +1,6 @@
 "use client";
 
+import { projectDisplayStatus } from "@/lib/project-timing";
 import { cn } from "@/lib/utils";
 import {
   ArrowUpRight,
@@ -24,6 +25,7 @@ export interface ProjectExplorerItem {
   description?: string;
   category?: string;
   status?: ProjectStatus;
+  createdAt?: string;
   href?: string;
   liveUrl?: string;
   githubUrl?: string;
@@ -185,25 +187,52 @@ function PaperFolderIcon({
 }
 
 function StatusBadge({ status }: { status: ProjectStatus }) {
-  if (status === "shipped") return null;
-
-  if (status === "building") {
-    return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-blue-500/10 px-1.5 py-0.5 font-sans text-[10px] leading-none text-blue-600 dark:text-blue-400">
-        <span className="relative flex size-1.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60 motion-reduce:animate-none" />
-          <span className="relative inline-flex size-1.5 rounded-full bg-blue-500" />
+  switch (status) {
+    case "shipped":
+      return null;
+    case "building":
+      return (
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-blue-500/10 px-1.5 py-0.5 font-sans text-[10px] leading-none text-blue-600 dark:text-blue-400">
+          <span className="relative flex size-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-blue-500" />
+          </span>
+          currently working on
         </span>
-        building&hellip;
-      </span>
+      );
+    case "new":
+      return (
+        <span className="inline-flex shrink-0 items-center rounded-sm bg-amber-500/10 px-1.5 py-0.5 font-sans text-[10px] leading-none text-amber-600 dark:text-amber-400">
+          new
+        </span>
+      );
+    default: {
+      const exhaustive: never = status;
+      return exhaustive;
+    }
+  }
+}
+
+function badgeForProject(project: ProjectExplorerItem, today: Date): ProjectStatus | undefined {
+  if (project.createdAt && (project.status === "building" || project.status === "shipped")) {
+    return projectDisplayStatus(
+      { createdAt: project.createdAt, status: project.status },
+      today,
     );
   }
+  return project.status;
+}
 
-  return (
-    <span className="inline-flex shrink-0 items-center rounded-sm bg-amber-500/10 px-1.5 py-0.5 font-sans text-[10px] leading-none text-amber-600 dark:text-amber-400">
-      new
-    </span>
-  );
+function useResolvedBadge(project: ProjectExplorerItem): ProjectStatus | undefined {
+  const initial =
+    project.status === "building" ? "building" : project.createdAt ? "shipped" : project.status;
+  const [badge, setBadge] = useState<ProjectStatus | undefined>(initial);
+
+  useEffect(() => {
+    setBadge(badgeForProject(project, new Date()));
+  }, [project]);
+
+  return badge;
 }
 
 interface PreviewHandlers {
@@ -221,6 +250,7 @@ function WorkRow({
   onProjectClick,
 }: { project: ProjectExplorerItem } & PreviewHandlers) {
   const [name, subtitle] = project.title.split(" — ");
+  const badge = useResolvedBadge(project);
   const href = project.href ?? project.liveUrl ?? (project.id ? `/projects/${project.id}` : "#");
   const isExternal = Boolean(
     !project.href &&
@@ -276,7 +306,7 @@ function WorkRow({
           )}
         </span>
 
-        {project.status ? <StatusBadge status={project.status} /> : null}
+        {badge ? <StatusBadge status={badge} /> : null}
 
         <ArrowUpRight
           aria-hidden="true"
@@ -325,7 +355,12 @@ export function ProjectExplorer({
   const projectsByYear = useMemo(() => {
     const enabledProjects = projects
       .filter((item) => item.enabled !== false)
-      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      .sort((a, b) => {
+        if (a.createdAt && b.createdAt && a.createdAt !== b.createdAt) {
+          return a.createdAt < b.createdAt ? 1 : -1;
+        }
+        return (a.order ?? 0) - (b.order ?? 0);
+      });
 
     return enabledProjects
       .reduce<{ year: number; projects: ProjectExplorerItem[] }[]>((groups, project) => {

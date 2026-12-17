@@ -212,7 +212,10 @@ export interface ProjectMetric {
   label: string;
 }
 
-export type ProjectStatus = "building" | "new" | "shipped";
+/** Stored lifecycle. "new" is not stored — it is shown for the first 30 days after createdAt. */
+export type ProjectLifecycle = "building" | "shipped";
+
+export type ProjectStatus = ProjectLifecycle | "new";
 
 export interface Project {
   id: string;
@@ -224,11 +227,14 @@ export interface Project {
   href?: string;
   liveUrl?: string;
   githubUrl?: string;
+  /** ISO date (YYYY-MM-DD). Work is sorted by this, and the "new" badge expires 30 days later. */
+  createdAt: string;
   year: number;
-  status: ProjectStatus;
+  status: ProjectLifecycle;
   category: string;
   tags: string[];
   metrics?: ProjectMetric[];
+  /** Tiebreaker when two projects share a createdAt date. Lower comes first. */
   order: number;
   enabled?: boolean;
 }

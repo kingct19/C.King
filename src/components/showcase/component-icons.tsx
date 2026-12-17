@@ -481,6 +481,20 @@ export function HvacHomeCutoutIcon(props: ComponentIconProps) {
   );
 }
 
+/** TaxHelping2Day: Return folder + enrolled-agent stamp */
+export function TaxReturnCutoutIcon(props: ComponentIconProps) {
+  return (
+    <PaperCutIcon {...props} accent="var(--chart-1)" tilt={-6} silhouette="M14 8H40L52 20V56H14Z">
+      <path d="M16 10H38L50 22V54H16Z" fill="var(--cutout-paper)" />
+      <path d="M38 10V22H50" fill="var(--cutout-accent)" />
+      <path d="M22 30h20M22 36h16" strokeWidth="2" />
+      <circle cx="40" cy="44" r="6" fill="var(--cutout-accent)" />
+      <path d="m37 44 2 2 4-4" stroke="var(--cutout-paper)" strokeWidth="2" />
+      <PrintDots x={22} y={16} />
+    </PaperCutIcon>
+  );
+}
+
 /** Raymond Hardin Roofing: Pitched Gable Roof + Chimney & Shingle Courses cutout icon */
 export function RoofingHouseCutoutIcon(props: ComponentIconProps) {
   return (

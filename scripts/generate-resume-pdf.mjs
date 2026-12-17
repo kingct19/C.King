@@ -327,7 +327,7 @@ const html = `<!DOCTYPE html>
             <li>Own consulting-style discovery and solution engineering with clients: map business systems, workflows, and operating constraints, then convert them into architecture blueprints, database schemas, and production software.</li>
             <li>Shipped The Sozo CRM (thesozocrm.com) from zero to production: role-based dashboards, analytics, authentication, REST APIs, PostgreSQL, MongoDB, TypeScript, Next.js, Docker, and CI/CD pipelines on GitHub Actions and Vercel.</li>
             <li>Lead mobile and AI product engineering on AnglerIQ (angleriqapp.com), an AI Co-Angler mobile app built with React Native, TypeScript, Claude AI, computer vision, and location intelligence for lake zone rankings and bite forecasts.</li>
-            <li>Architected and delivered custom client platforms including Studio Sozo (studiosozo.dev), Home Ranger Services (homerangerservices.com), Splash &amp; Dash Rentals (splashanddashrents.com), and Serene Dreams with Stripe, QuickBooks, and Twilio integrations.</li>
+            <li>Architected and delivered custom client platforms including TaxHelping2Day (taxhelping2day.com, private client portal), Studio Sozo (studiosozo.dev), Home Ranger Services (homerangerservices.com), Splash &amp; Dash Rentals (splashanddashrents.com), and Serene Dreams with Stripe, QuickBooks, and Twilio integrations.</li>
             <li>Manage a team of 3 developers across roadmap, sprint planning, code review, testing, and production releases while using LLMs and agentic workflows daily for rapid prototyping, debugging, and technical documentation.</li>
           </ul>
         </div>
@@ -390,7 +390,7 @@ const html = `<!DOCTYPE html>
             <span class="entry-meta">2026 - Present</span>
           </div>
           <ul class="bullets">
-            <li>Engineered custom 100% client-owned software platforms and booking/service engines including Home Ranger Services (DFW &amp; Austin HVAC), Splash &amp; Dash (Highland Lakes jet ski delivery), and Serene Dreams e-commerce.</li>
+            <li>Engineered custom 100% client-owned software platforms and booking/service engines including TaxHelping2Day (Hamilton, TX tax practice and private client portal), Home Ranger Services (DFW &amp; Austin HVAC), Splash &amp; Dash (Highland Lakes jet ski delivery), and Serene Dreams e-commerce.</li>
           </ul>
         </div>
 

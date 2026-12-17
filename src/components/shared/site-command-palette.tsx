@@ -26,7 +26,7 @@ import {
   type CommandPalettePage,
 } from "@/components/ui/command-palette";
 import { bookshelfConfig } from "@/config/books";
-import { projectsConfig } from "@/config/projects";
+import { projectsByCreatedAt } from "@/config/projects";
 import { CALENDLY_URL } from "@/config/site";
 
 export function SiteCommandPalette({
@@ -42,7 +42,7 @@ export function SiteCommandPalette({
   const groups = useMemo<CommandPaletteGroup[]>(() => {
     const go = (href: string) => () => router.push(href);
 
-    const projectItems: CommandPaletteItem[] = projectsConfig.map((project) => ({
+    const projectItems: CommandPaletteItem[] = projectsByCreatedAt.map((project) => ({
       id: `project-${project.id}`,
       label: project.title,
       icon: <FolderOpen className="size-4" />,
